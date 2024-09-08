@@ -21,9 +21,14 @@ Additionally, a **KAN Model** is provided, which offers an alternative architect
 
 The main goals of this repository are to:
 
-1. Train and compare **Neural Networks (NN)** with and without constraints in the loss function. Constraints reflect domain-specific relationships (e.g., `PS` corresponds to high `Styrene` and `Aromatics`).
-2. Train a **Kolmogorov–Arnold Networks (KAN)** model as an alternative approach to the same regression task.
-3. Evaluate and compare model performance using **Mean Absolute Error (MAE)** as the primary metric.
+The repository contains:
+1. A **Simple Neural Network** implemented in PyTorch to predict hydrocarbon outputs based on input features such as `PP`, `PS`, `PVC`, etc.
+   - The model is trained in two variations:
+     1. **With Constraints**: Includes domain-specific constraints in the loss function to improve model generalization.
+     2. **Without Constraints**: A standard MSE loss function is used for comparison.
+2. A **KAN Model** implemented with a different architecture for the same task, offering a different perspective on model performance.
+
+The models are evaluated using **Mean Absolute Error (MAE)** as the accuracy metric, and the results are visualized through training and testing accuracy plots.
 
 ## Repository Structure
 
@@ -64,7 +69,7 @@ pip install torch matplotlib scikit-learn pandas numpy
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/AI4Chem.git
+   git clone https://github.com/OliverDOU776/AI4Chem.git
    cd AI4Chem
    ```
 
@@ -76,7 +81,7 @@ pip install torch matplotlib scikit-learn pandas numpy
    python NN.py
    ```
 
-4. Run the **Kolmogorov–Arnold Networks (KAN)** code:
+4. Run the **Kolmogorov–Arnold Networks (KAN)** code (with and without constraints):
    ```bash
    python KAN.py
    ```
