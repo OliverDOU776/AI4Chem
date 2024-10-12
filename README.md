@@ -1,134 +1,143 @@
-# AI4Chem: Neural Network and KAN Model Comparison
+### README.md
 
-This repository contains Python code for building and comparing two models — **Kolmogorov–Arnold Networks (KAN)** and **Neural Networks (NN)** — in the context of hydrocarbon prediction based on input chemical features. The **Neural Networks (NN)** are trained and compared in two variations: with and without domain-specific constraints in the loss function.
+---
 
-Additionally, a **KAN Model** is provided, which offers an alternative architecture for the same task. The models are evaluated using **Mean Absolute Error (MAE)** and visualized through training and testing accuracy plots.
+# **Mixture of Expert System for Multi-Model Regression and Prediction**
 
-## Table of Contents
-- [Overview](#overview)
-- [Repository Structure](#repository-structure)
-- [Requirements](#requirements)
-- [How to Run](#how-to-run)
-- [Model Descriptions](#model-descriptions)
-  - [Neural Networks (NN) - With and Without Constraints](#neural-networks-nn---with-and-without-constraints)
-  - [Kolmogorov–Arnold Networks (KAN)](#kolmogorovarnold-networks-kan)
-- [TODO](#todo)
-- [Results](#results)
-- [Contributing](#contributing)
-- [License](#license)
+This repository implements a **Mixture of Expert (MoE) system** where multiple models are trained on different sub-datasets, and their predictions are aggregated to form a final prediction. It also provides a script to train a single model on the full dataset. The project is built using Python and includes various models such as Neural Networks, Kolmogorov-Arnold Networks (KAN), XGBoost, and Random Forest. The aim is to compare the performance of these models and evaluate whether the MoE system performs better than training a single model on the full dataset.
 
-## Overview
+---
 
-The main goals of this repository are to:
-
-The repository contains:
-1. A **Simple Neural Network** implemented in PyTorch to predict hydrocarbon outputs based on input features such as `PP`, `PS`, `PVC`, etc.
-   - The model is trained in two variations:
-     1. **With Constraints**: Includes domain-specific constraints in the loss function to improve model generalization.
-     2. **Without Constraints**: A standard MSE loss function is used for comparison.
-2. A **KAN Model** implemented with a different architecture for the same task, offering a different perspective on model performance.
-
-The models are evaluated using **Mean Absolute Error (MAE)** as the accuracy metric, and the results are visualized through training and testing accuracy plots.
-
-## Repository Structure
+## **Folder Structure**
 
 ```bash
-AI4Chem/
+project_root/
 │
-├── data/                 # Dataset files (place your .xlsx files here)
+├── data/                # Datasets directory
+│   ├── all.xlsx         # Full dataset with NaNs
+│   ├── sub1.xlsx        # Sub-dataset 1
+│   ├── sub2.xlsx        # Sub-dataset 2
+│   ├── sub3.xlsx        # Sub-dataset 3
+│   ├── sub4.xlsx        # Sub-dataset 4
 │
-├── model_ckpt/           # Model checkpoints (for saving trained models)
+├── models/              # Model definitions
+│   ├── NN_model.py      # Neural Network implementation
+│   ├── KAN_model.py     # Kolmogorov-Arnold Network (KAN) implementation
+│   ├── XGBoost_model.py # XGBoost model implementation
+│   ├── RandomForest.py  # Random Forest model implementation
 │
-├── results/              # Generated results (plots, logs, etc.)
+├── train/               # Training scripts
+│   ├── train_moe.py     # Script for training the Mixture of Experts
+│   ├── train_single.py  # Script for training on the full dataset
 │
-├── video_img/            # Video and image files related to results or visualizations
+├── evaluation/          # Evaluation and analysis scripts
+│   ├── evaluate.py      # Performance evaluation (MSE, MAE, etc.)
+│   ├── correlation.py   # Correlation matrix and feature importance analysis
 │
-├── KAN.py                # Kolmogorov–Arnold Networks model implementation
-├── NN.py                 # Neural Network model implementation (with and without constraints)
-└── README.md             # Repository documentation
+├── utils/               # Utility functions
+│   ├── preprocess.py    # Handling missing values and data cleaning
+│   ├── aggregation.py   # Aggregation functions for MoE (averaging, stacking)
+│
+├── main.py              # Main script to combine everything and run
+└── README.md            # Project documentation
 ```
 
-## Requirements
+---
 
-To run the code in this repository, the following libraries are required:
+## **Requirements**
 
-- Python 3.7+
-- PyTorch
-- Matplotlib
-- scikit-learn
-- Pandas
-- Numpy
-
-You can install these dependencies using the following command:
+To install the required packages, use the provided `requirements.txt`:
 
 ```bash
-pip install torch matplotlib scikit-learn pandas numpy
+pip install -r requirements.txt
 ```
 
-## How to Run
+If you are using **PyKAN** for Kolmogorov-Arnold Networks, follow the [PyKAN installation guide](https://github.com/KindXiaoming/pykan) or run:
 
-1. Clone the repository:
+```bash
+pip install pykan
+```
+
+---
+
+## **How to Run the Project**
+
+1. **Preprocess the data**:
+   - Clean the data by handling missing values using the `preprocess.py` script.
+   
+   Example:
    ```bash
-   git clone https://github.com/OliverDOU776/AI4Chem.git
-   cd AI4Chem
+   python utils/preprocess.py
    ```
 
-2. Prepare the dataset:
-   - Place your dataset file (`useful_data.xlsx`) in the `data/` directory.
+2. **Train individual models**:
+   - Train separate models on each of the sub-datasets using `train_moe.py` or train a model on the full dataset with `train_single.py`.
 
-3. Run the **Neural Network (NN)** code (with and without constraints):
+   Example (training mixture of experts):
    ```bash
-   python NN.py
+   python train/train_moe.py
    ```
 
-4. Run the **Kolmogorov–Arnold Networks (KAN)** code (with and without constraints):
+   Example (training single model):
    ```bash
-   python KAN.py
+   python train/train_single.py
    ```
 
-After running the models, a plot comparing the training and testing accuracies (MAE) will be saved in the `results/` folder, and the final test MAE for each model will be printed in the console.
+3. **Evaluate models**:
+   - Use the `evaluate.py` script to compare the performance (MSE, MAE, etc.) of the models and visualize training loss or feature importance.
 
-## Model Descriptions
+   Example:
+   ```bash
+   python evaluation/evaluate.py
+   ```
 
-### Neural Networks (NN) - With and Without Constraints
+4. **Run the final prediction**:
+   - Run the `main.py` script to integrate the predictions from the trained models and generate final outputs using the MoE aggregation strategy.
 
-The **Neural Network (NN)** model is implemented using PyTorch and consists of three fully connected layers:
-- Input layer: Takes in the chemical feature inputs.
-- Hidden layers: Two hidden layers with ReLU activation functions.
-- Output layer: Predicts nine different hydrocarbon outputs.
+   Example:
+   ```bash
+   python main.py
+   ```
 
-**With Constraints**:
-- A custom loss function is defined that incorporates domain-specific constraints:
-  - High `PS` should correspond to high `Styrene` and `Aromatics`.
-  - `PVC` should correlate with `Cl (Chlorine)`.
+---
 
-**Without Constraints**:
-- A standard MSE loss is used without incorporating any domain-specific constraints.
+## **Aggregation Algorithms for Mixture of Experts**
 
-### Kolmogorov–Arnold Networks (KAN)
+- **Simple Averaging**: Averages predictions from all models.
+- **Weighted Averaging**: Assigns a weight to each model based on its validation performance.
+- **Stacking**: Combines the predictions through a meta-learner such as a regression model.
 
-The **Kolmogorov–Arnold Networks (KAN)** model uses an advanced architecture designed to approximate multivariate functions in a more efficient way. This model is trained on the same task, predicting hydrocarbon outputs based on chemical feature inputs.
+---
 
-KAN.py contains the implementation of the model and the comparison results are saved in the `results/` folder.
+## **Models Implemented**
 
-## TODO
+- **Neural Networks (NN)**: Simple MLP architecture for general-purpose regression.
+- **Kolmogorov-Arnold Networks (KAN)**: A more mathematically interpretable model that utilizes edge-based activation functions.
+- **XGBoost**: Efficient gradient boosting decision trees, optimized for structured data.
+- **Random Forest**: A robust ensemble model that prevents overfitting.
 
-- [x] Completed the code for Kolmogorov–Arnold Networks (KAN) and Neural Networks (NN)
-- [x] Added constraints in the NN loss function and compared results with and without constraints
-- [ ] Improve the evaluation metric to better capture the model performance
-- [ ] Improve the way of handling missing data (filling NA values)
-- [ ] Implement advanced feature engineering by encoding categorical values in the input dataset
+---
 
-## Results
+## **Evaluation and Analysis**
 
-The results of training and testing are saved in the `results/` folder. This includes accuracy comparison plots (`comparison.png`) and other relevant metrics.
+- **Metrics**: MSE, MAE, and R² score for evaluating model performance.
+- **Correlation Analysis**: Provides a correlation matrix between input and output fields to gain insights into feature relationships.
+- **Feature Importance**: For tree-based models, feature importance scores are calculated to explain model predictions.
 
-The comparison of **MAE** for the models (with and without constraints) should show how constraints impact the model's generalization ability.
+---
 
-## Contributing
+## **Contributions**
 
-If you would like to contribute to this repository, feel free to submit a pull request or raise an issue.
+Feel free to submit issues or pull requests for improvements or bug fixes!
 
-## License
+---
 
-This project is licensed under the MIT License - see the `LICENSE` file for details.
+## **License**
+
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+---
+
+## **References**
+
+- [PyKAN Repository](https://github.com/KindXiaoming/pykan)
