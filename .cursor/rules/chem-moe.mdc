@@ -1,0 +1,54 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: Coding & domain standards for the Chem-MoE polymer-pyrolysis project
+alwaysApply: true
+globs:
+  - "src/**"
+  - "notebooks/**"
+---
+
+# Paper background
+we are working on a new paper, our claims are:
+- we collected an adequate dataset (all.xlsx), although it's small, but it covers most condition (we need to statistically analyze it and verify that it's comprehensive enough)
+- we train and test multiple AI models using data in all.xlsx and we use traditional filling ways as we normally used in AI (like KNN, fill with 0, etc.) to deal with the missing values here, and with the expert knowledge injected (as shown in the uploaded graph, if you can't understand it please let me know), we convert these knowledge into constraints during training; 
+- and then we propose a mixture of expert method to deal with the missing values - it's not reasonable to use traditional filling ways in chemestry because (help me find a reason, or leave a palceholder), so we split the data into 4 sub datasets (sub1-sub4.xlsx), and train models on each dataset, then we find a elegant mixture of expert algorithm inspired by the MoE in LLMs (help me figure this part out)
+- we'll then verify our model in real lab with limitations to see if it can really work in real world.
+
+you may are working on one specific step or claim for our paper.
+
+# 🐍 Language & style
+- Python 3.11; formatter **black --line-length 88**; static checks `ruff` + `mypy --strict`.
+- All public APIs need **NumPy‑style docstrings** and unit tests under `tests/`.
+- Stick to functional pipelines; notebooks are exploratory only.
+
+# 📚 Core libraries & versions (not limited to them)
+- Data: `pandas>=2.2`, `numpy>=1.26`, `openpyxl>=3.1`
+- Modelling: `scikit-learn==1.4.*`, `torch==2.3.*`, `pytorch-lightning==2.*`
+- Hugging Face: `transformers==4.42.*`, `datasets>=2.19`, `accelerate>=0.30`
+- Visualisation: `matplotlib` (no seaborn) for journal‑ready plots.
+- Logging/tracking: `wandb`, project name `"chem-moe"
+
+# dataset
+- Full dataset (data/raw/all.xlsx): demonstrates overall operating-space coverage and missing-value landscape.
+- Sub-datasets (data/raw/sub1–4.xlsx): justify the MoE split and reveal if each regime is internally coherent.
+
+# Domain constraints
+- Preserve **elemental balance** (C, H, O, Cl) by adding a `MassBalanceLoss` term.
+- No negative yields; all predicted mass fractions must sum ≤ 1.
+- PVC rows must **not** output styrene; PS rows should favor aromatics/styrene.
+- Missing values: treat as latent variables; never zero-fill in model code.
+
+# Misc
+- Use `pathlib.Path` (no bare strings) for file paths.
+- Log experiments in a separated folder in an elegant way.
+- Prefer functional pipelines; keep notebooks exploratory only.
+- Seed everything with `SEED = 42`.  
+- GPU‑specific flags must live in `configs/hardware/`.  
+- Fail fast: raise on NaNs, check `torch.autograd.detect_anomaly` in debug.
+
+> **Need the chemistry rules?** Pull them with `@file constraints.mdc`.
+

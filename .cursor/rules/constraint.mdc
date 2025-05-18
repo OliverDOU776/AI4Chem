@@ -1,0 +1,21 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+---
+description: Chemical‑domain constraints for loss functions & sanity checks
+globs: ["src/rules/**", "src/models/**"]
+alwaysApply: false
+---
+
+## Hard constraints
+1. Yields ≥ 0; Σ mass fractions ≤ 1.
+2. Σ Gasoline Diesel Wax = Liquid
+3. Σ BTX Styrene <= Aromatixs <= Liquid
+
+## Conditional rules
+- If polymer == PVC → forbid styrene in output.  
+- If polymer == PS  → encourage aromatics & styrene (> 0.3 probability).
+
+Use helper `MassBalanceLoss` and `NonNegYieldConstraint` in `src/rules/`.
