@@ -1,75 +1,242 @@
-### README.md
+# **Physics-Calibrated, Missingness-Gated Mixture-of-Experts (PC-MG-MoE)**
 
----
+This repository implements a **Physics-Calibrated, Missingness-Gated Mixture-of-Experts (PC-MG-MoE)** system for polymer-pyrolysis yield prediction. The system combines domain knowledge with advanced machine learning techniques to handle missing values and enforce chemical constraints.
 
-# **Mixture of Expert System for Multi-Model Regression and Prediction**
+## 🏗️ Architecture
 
-This repository implements a **Mixture of Expert (MoE) system** where multiple models are trained on different sub-datasets, and their predictions are aggregated to form a final prediction. It also provides a script to train a single model on the full dataset. The project is built using Python and includes various models such as Neural Networks, Kolmogorov-Arnold Networks (KAN), XGBoost, and Random Forest. The aim is to compare the performance of these models and evaluate whether the MoE system performs better than training a single model on the full dataset.
+```
+          ┌───────── Shared Encoder (8 layers MLP + LayerNorm) ─────────┐
+ (X, M) ──►  Z_shared                 │                                │
+          │                          ▼                                ▼
+          │                  Mask-Aware Gate G(Z, M)          (straight-through top-k)
+          │                          │                                │
+          └──► α ∈ ℝ⁴ ──┬──w₁*E₁(Z)     w₂*E₂(Z)   w₃*E₃(Z)   w₄*E₄(Z) ─┘
+                                    ▼
+                        Concatenate / Missing-Aware Merge
+                                    ▼
+                       Constraint Projection Layer (H1–H3)
+                                    ▼
+                          ŷ  (full 10-dim output vector)
+```
 
-## Project Structure
+## 📊 Dataset Structure
+
+The system works with polymer pyrolysis data organized in sub-datasets:
+
+| Dataset | Input Columns (7) | Output Columns | Description |
+|---------|------------------|----------------|-------------|
+| **sub1.xlsx** | PE, PP, PS, PVC, OTHER, Temp, Catalyst | Liquid, Gas, Solid | Basic product phases |
+| **sub2.xlsx** | PE, PP, PS, PVC, OTHER, Temp, Catalyst | Liquid, Gasoline, Diesel, Wax | Liquid fraction breakdown |
+| **sub3.xlsx** | PE, PP, PS, PVC, OTHER, Temp, Catalyst | Liquid, Aromatics | Aromatic compounds |
+| **sub4.xlsx** | PE, PP, PS, PVC, OTHER, Temp, Catalyst | Liquid, BTX, Styrene | Specific aromatics |
+
+## 🧪 Chemical Constraints
+
+### Hard Constraints (H1-H3)
+- **H1**: Non-negativity and mass balance (∑y ≤ 1)
+- **H2**: Gasoline + Diesel + Wax = Liquid (sub2 only)
+- **H3**: BTX + Styrene ≤ Aromatics ≤ Liquid (sub3, sub4)
+
+### Soft Constraints (S1-S2, PS samples only)
+- **S1**: Styrene ≥ 0.30 × Liquid
+- **S2**: Aromatics ≥ 0.50 × Liquid
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd AI4Chem
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### Training the Complete Model
+
+```bash
+# Run the complete 4-stage training pipeline
+python src/train_all.py --epochs_pretrain 10 --epochs_expert 50 --epochs_gate 30 --epochs_joint 100
+
+# Or run individual stages
+python src/train_pretrain.py    # Stage 0: Encoder pretraining
+python src/train_expert.py      # Stage 1: Expert training
+python src/train_gate.py        # Stage 2: Gate training
+python src/train_joint.py       # Stage 3: Joint fine-tuning
+```
+
+### Making Predictions
+
+```bash
+# Use the demo script
+python src/demo.py --model_path models/joint/best_model.pt
+
+# Or use the API
+from src.model.chem_moe import ChemMoE
+import pandas as pd
+
+model = ChemMoE.from_pretrained("models/joint/best_model.pt")
+df = pd.read_csv("your_input.csv")  # 7 input columns
+predictions, metadata = model.predict(df)
+```
+
+## 📁 Project Structure
 
 ```
 .
-├── data/                   # Data directory
-│   ├── raw/               # Raw data files
-│   └── README.md          # Data documentation
-├── src/                   # Source code
-│   ├── data/             # Data processing modules
-│   ├── plots/            # Visualization modules
-│   └── experiments/      # Model training and evaluation
-├── notebooks/            # Jupyter notebooks
-├── tests/               # Unit tests
-├── fig/                # Generated figures
-└── reports/            # Analysis reports
+├── data/
+│   ├── raw/                    # Excel data files (sub1-4.xlsx, all.xlsx)
+│   └── README.md              # Data documentation
+├── src/
+│   ├── io/                    # Data loading utilities
+│   │   ├── dataset.py         # Dataset classes and loaders
+│   │   └── __init__.py
+│   ├── rules/                 # Chemical constraints
+│   │   ├── hard.py           # Hard constraints (H1-H3)
+│   │   ├── soft.py           # Soft penalties (S1-S2)
+│   │   └── __init__.py
+│   ├── model/                 # Neural network components
+│   │   ├── encoder.py        # Shared encoder
+│   │   ├── expert.py         # Expert heads
+│   │   ├── mas_gate.py       # Missingness-Aware Selective Gate
+│   │   ├── projection.py     # Constraint projection layer
+│   │   ├── chem_moe.py       # Main PC-MG-MoE model
+│   │   └── __init__.py
+│   ├── train_pretrain.py     # Stage 0: Pretraining
+│   ├── train_expert.py       # Stage 1: Expert training
+│   ├── train_gate.py         # Stage 2: Gate training
+│   ├── train_joint.py        # Stage 3: Joint fine-tuning
+│   ├── train_all.py          # Complete pipeline
+│   ├── demo.py               # Inference demo
+│   └── utils.py              # Common utilities
+├── models/                    # Saved models (created during training)
+├── fig/                      # Generated figures
+├── reports/                  # Analysis reports
+├── tests/                    # Unit tests
+└── requirements.txt          # Dependencies
 ```
 
-## Exploratory Data Analysis (EDA)
+## 🎯 Training Stages
 
-The project includes a comprehensive EDA suite for analyzing the chemical reaction dataset:
+### Stage 0: Encoder Pretraining
+- **Objective**: Learn robust feature representations
+- **Method**: Masked feature reconstruction (15% masking)
+- **Duration**: ~10 epochs
+- **Output**: `models/pretrain/pretrained_encoder.pt`
 
-### Key Features
+### Stage 1: Expert Training
+- **Objective**: Train specialized experts for each sub-dataset
+- **Method**: Freeze encoder, train expert heads with constraint penalties
+- **Duration**: ~50 epochs per expert
+- **Output**: `models/experts/expert_*/best_expert.pt`
 
-1. **Statistical Analysis**
-   - Missing value analysis
-   - Numerical statistics with custom percentiles
-   - Learning curve analysis
+### Stage 2: Gate Training
+- **Objective**: Learn optimal sample routing
+- **Method**: Freeze encoder + experts, train MAS-Gate
+- **Duration**: ~30 epochs
+- **Output**: `models/gate/best_gate.pt`
 
-2. **Visualizations**
-   - Temperature distribution plots
-   - Yield distribution boxplots
-   - Missingness patterns
-   - Feature embeddings (UMAP/PCA)
-   - Learning curves
+### Stage 3: Joint Fine-tuning
+- **Objective**: End-to-end optimization with all constraints
+- **Method**: Unfreeze all components, joint training
+- **Duration**: ~100 epochs
+- **Output**: `models/joint/best_model.pt`
 
-3. **Documentation**
-   - Jupyter notebook with step-by-step analysis
-   - PDF report generation
-   - Data documentation
+## 📈 Key Features
 
-### How to Run EDA
+### 1. **Missingness-Aware Architecture**
+- Handles missing values as latent variables (no zero-filling)
+- MAS-Gate routes based on missing patterns
+- Separate embeddings for values and missingness
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. **Physics-Calibrated Constraints**
+- Differentiable constraint projection
+- Mass balance enforcement
+- Chemical domain knowledge integration
 
-2. Run the EDA notebook:
-   ```bash
-   jupyter notebook notebooks/01_data_eda.ipynb
-   ```
+### 3. **Expert Specialization**
+- Each expert specializes in specific output types
+- Automatic column mapping and routing
+- Handles variable output dimensions
 
-3. View the generated report:
-   ```bash
-   open reports/all_profile.pdf
-   ```
+### 4. **Comprehensive Training Pipeline**
+- Four-stage progressive training
+- Early stopping and checkpointing
+- Automatic hyperparameter management
 
-## Development
+## 📊 Monitoring and Analysis
 
+The system generates comprehensive training analytics:
+
+- **Training curves**: MSE loss, mass balance error, soft penalties
+- **Routing analysis**: Expert usage distribution, routing entropy
+- **Constraint satisfaction**: Hard and soft constraint violations
+- **Model checkpoints**: Best models saved at each stage
+
+## 🔬 For Research
+
+This implementation supports the research claims:
+
+1. **Adequate Dataset Coverage**: Statistical analysis of operating space
+2. **Traditional vs. Expert Filling**: Comparison with KNN, zero-filling
+3. **MoE for Missing Values**: Novel approach inspired by LLM MoE
+4. **Real-world Validation**: Framework for lab verification
+
+### Generated Figures for Papers
+- Training curves (log MSE + Mass-Balance Error)
+- Gate routing heatmaps (sample → expert assignments)
+- Ablation study results (baseline vs. Stage 3)
+- Constraint satisfaction analysis
+
+## 🛠️ Development
+
+### Code Standards
 - Python 3.11
-- Code formatting: black (line length 88)
-- Type hints required
+- Black formatting (line length 88)
+- Type hints with mypy
+- NumPy-style docstrings
 - Unit tests with pytest
 
-## License
+### Adding New Constraints
+1. Implement in `src/rules/hard.py` or `src/rules/soft.py`
+2. Update projection layer in `src/model/projection.py`
+3. Modify loss computation in `src/model/chem_moe.py`
+
+### Extending to New Datasets
+1. Add data loading logic in `src/io/dataset.py`
+2. Update column mappings and expert indices
+3. Adjust model architecture if needed
+
+## 📝 Citation
+
+If you use this code in your research, please cite:
+
+```bibtex
+@article{pc_mg_moe_2024,
+  title={Physics-Calibrated, Missingness-Gated Mixture-of-Experts for Polymer Pyrolysis Yield Prediction},
+  author={[Your Name]},
+  journal={[Journal Name]},
+  year={2024}
+}
+```
+
+## 📄 License
 
 [Add your license information here]
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make changes following the code standards
+4. Add tests for new functionality
+5. Submit a pull request
+
+## 📞 Support
+
+For questions or issues:
+- Open a GitHub issue
+- Check the documentation in `data/README.md`
+- Review the training logs in `models/*/training.log`
