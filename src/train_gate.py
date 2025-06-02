@@ -15,7 +15,7 @@ from model.encoder import MaskedSharedEncoder
 from model.expert import ExpertHead
 from model.mas_gate import MASGate
 from model.projection import ProjectionLayer
-from io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
 from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
 
@@ -68,7 +68,8 @@ class GateTrainingModel(nn.Module):
         for i, expert_cols in enumerate(self.exp_cols):
             expert_mask = alpha_hard[:, i] > 0
             if expert_mask.any():
-                y_final[expert_mask, expert_cols] = expert_outputs[i][expert_mask, expert_cols]
+                # Use proper indexing: select samples and columns separately
+                y_final[expert_mask][:, expert_cols] = expert_outputs[i][expert_mask][:, expert_cols]
         
         # Apply constraints
         y_projected = self.projector(y_final)
@@ -235,11 +236,12 @@ def main():
     parser.add_argument("--encoder_path", type=str, default="models/pretrain/pretrained_encoder.pt", help="Path to pretrained encoder")
     parser.add_argument("--experts_dir", type=str, default="models/experts", help="Directory with trained experts")
     parser.add_argument("--output_dir", type=str, default="models/gate", help="Output directory")
-    parser.add_argument("--epochs", type=int, default=30, help="Number of epochs")
-    parser.add_argument("--batch_size", type=int, default=32, help="Batch size")
-    parser.add_argument("--lr", type=float, default=1e-3, help="Learning rate")
-    parser.add_argument("--hidden_dim", type=int, default=256, help="Hidden dimension")
-    parser.add_argument("--n_layers", type=int, default=8, help="Number of encoder layers")
+    parser.add_argument("--epochs", type=int, default=50, help="Number of epochs")
+    parser.add_argument("--batch_size", type=int, default=64, help="Batch size")
+    parser.add_argument("--lr", type=float, default=5e-4, help="Learning rate")
+    parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay for optimizer")
+    parser.add_argument("--hidden_dim", type=int, default=512, help="Hidden dimension")
+    parser.add_argument("--n_layers", type=int, default=10, help="Number of encoder layers")
     parser.add_argument("--lambda_entropy", type=float, default=0.01, help="Entropy loss weight")
     parser.add_argument("--val_split", type=float, default=0.2, help="Validation split")
     parser.add_argument("--patience", type=int, default=10, help="Early stopping patience")
@@ -318,7 +320,7 @@ def main():
     model = GateTrainingModel(encoder, experts, gate, projector, exp_cols).to(device)
     
     # Optimizer (only gate parameters)
-    optimizer = optim.AdamW(gate.parameters(), lr=args.lr)
+    optimizer = optim.AdamW(gate.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
     # Training setup
     metrics = MetricsTracker()

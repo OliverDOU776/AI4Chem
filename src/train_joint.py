@@ -17,7 +17,7 @@ from model.encoder import MaskedSharedEncoder
 from model.expert import ExpertHead
 from model.mas_gate import MASGate
 from model.projection import ProjectionLayer
-from io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
 from rules.hard import mass_balance_loss
 from rules.soft import soft_penalty
 from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
@@ -120,7 +120,7 @@ def train_epoch(
         
         total_loss += losses['total'].item()
         total_mse += losses['mse'].item()
-        total_soft += losses['soft'].item()
+        total_soft += losses['constraints'].item()
         total_balance += losses['balance'].item()
         total_mass_balance += mass_balance_error.item()
         n_batches += 1
@@ -128,7 +128,7 @@ def train_epoch(
     return {
         "loss": total_loss / n_batches,
         "mse": total_mse / n_batches,
-        "soft": total_soft / n_batches,
+        "constraints": total_soft / n_batches,
         "balance": total_balance / n_batches,
         "mass_balance": total_mass_balance / n_batches
     }
@@ -173,7 +173,7 @@ def validate_epoch(
             
             total_loss += losses['total'].item()
             total_mse += losses['mse'].item()
-            total_soft += losses['soft'].item()
+            total_soft += losses['constraints'].item()
             total_balance += losses['balance'].item()
             total_mass_balance += mass_balance_error.item()
             n_batches += 1
@@ -181,7 +181,7 @@ def validate_epoch(
     return {
         "loss": total_loss / n_batches,
         "mse": total_mse / n_batches,
-        "soft": total_soft / n_batches,
+        "constraints": total_soft / n_batches,
         "balance": total_balance / n_batches,
         "mass_balance": total_mass_balance / n_batches
     }
@@ -212,8 +212,8 @@ def plot_training_curves(metrics: MetricsTracker, output_dir: Path):
     axes[0, 1].grid(True, alpha=0.3)
     
     # Soft Penalty Loss
-    axes[1, 0].plot(epochs, metrics.metrics['train_soft'], label='Train', alpha=0.7)
-    axes[1, 0].plot(epochs, metrics.metrics['val_soft'], label='Val', alpha=0.7)
+    axes[1, 0].plot(epochs, metrics.metrics['train_constraints'], label='Train', alpha=0.7)
+    axes[1, 0].plot(epochs, metrics.metrics['val_constraints'], label='Val', alpha=0.7)
     axes[1, 0].set_xlabel('Epoch')
     axes[1, 0].set_ylabel('Soft Penalty Loss')
     axes[1, 0].legend()
@@ -280,7 +280,7 @@ def analyze_routing(model: nn.Module, dataloader: DataLoader, device: torch.devi
     # Save routing statistics
     routing_stats = {
         'expert_usage': expert_usage.tolist(),
-        'routing_entropy': -(routing_weights * np.log(routing_weights + 1e-8)).sum(axis=1).mean(),
+        'routing_entropy': float(-(routing_weights * np.log(routing_weights + 1e-8)).sum(axis=1).mean()),
         'mean_routing_weights': routing_weights.mean(axis=0).tolist(),
         'std_routing_weights': routing_weights.std(axis=0).tolist()
     }
@@ -299,10 +299,12 @@ def main():
     parser.add_argument("--epochs", type=int, default=100, help="Number of epochs")
     parser.add_argument("--batch_size", type=int, default=32, help="Batch size")
     parser.add_argument("--lr", type=float, default=1e-4, help="Learning rate")
+    parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay for optimizer")
     parser.add_argument("--hidden_dim", type=int, default=256, help="Hidden dimension")
     parser.add_argument("--n_layers", type=int, default=8, help="Number of encoder layers")
     parser.add_argument("--lambda_soft", type=float, default=0.1, help="Soft penalty weight")
     parser.add_argument("--lambda_balance", type=float, default=0.01, help="Load balance weight")
+    parser.add_argument("--lambda_constraints", type=float, default=0.5, help="Constraint penalty weight")
     parser.add_argument("--val_split", type=float, default=0.2, help="Validation split")
     parser.add_argument("--patience", type=int, default=15, help="Early stopping patience")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
@@ -330,7 +332,8 @@ def main():
         input_dim=7,
         encoder_dim=args.hidden_dim,
         n_experts=4,
-        use_masked_encoder=True
+        use_masked_encoder=True,
+        n_layers=args.n_layers
     ).to(device)
     
     # Load pretrained components
@@ -354,7 +357,7 @@ def main():
         logger.info("Loaded trained gate")
     
     # Optimizer for all parameters
-    optimizer = optim.AdamW(model.parameters(), lr=args.lr)
+    optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
     # Training setup
     metrics = MetricsTracker()
@@ -372,12 +375,12 @@ def main():
             epoch=epoch,
             train_loss=train_metrics["loss"],
             train_mse=train_metrics["mse"],
-            train_soft=train_metrics["soft"],
+            train_constraints=train_metrics["constraints"],
             train_balance=train_metrics["balance"],
             train_mass_balance=train_metrics["mass_balance"],
             val_loss=val_metrics["loss"],
             val_mse=val_metrics["mse"],
-            val_soft=val_metrics["soft"],
+            val_constraints=val_metrics["constraints"],
             val_balance=val_metrics["balance"],
             val_mass_balance=val_metrics["mass_balance"]
         )

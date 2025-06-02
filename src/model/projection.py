@@ -1,12 +1,18 @@
 """
 Projection layer for PC-MG-MoE system.
-Wraps the hard constraint projection functions.
+Wraps the constraint projection functions.
 """
 
 import torch
 import torch.nn as nn
 from typing import Dict
-from ..rules.hard import project_chem
+import sys
+from pathlib import Path
+
+# Add the parent directory to the path to allow absolute imports
+sys.path.append(str(Path(__file__).parent.parent))
+from rules.hard import project_chem
+from rules.soft_constraints import soft_project_chem
 
 
 class ProjectionLayer(nn.Module):

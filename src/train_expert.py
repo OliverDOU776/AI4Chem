@@ -14,7 +14,7 @@ import argparse
 from model.encoder import MaskedSharedEncoder
 from model.expert import ExpertHead
 from model.projection import ProjectionLayer
-from io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from data_io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices
 from rules.hard import mass_balance_loss, constraint_violation_loss
 from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
@@ -43,16 +43,14 @@ class ExpertModel(nn.Module):
         # Expert prediction
         expert_pred = self.expert_head(z)
         
-        # Create full output tensor
-        batch_size = x.size(0)
-        full_output = torch.zeros(batch_size, len(self.projector.col_idx), device=x.device)
-        full_output[:, self.expert_cols] = expert_pred
+        # Apply constraints if applicable (simplified)
+        expert_pred = torch.relu(expert_pred)  # Basic non-negativity
         
-        # Apply constraints
-        projected = self.projector(full_output)
+        # Normalize to ensure sum <= 1 (mass balance)
+        total = expert_pred.sum(1, keepdim=True).clamp(min=1e-8)
+        expert_pred = torch.where(total > 1, expert_pred / total, expert_pred)
         
-        # Return only expert columns
-        return projected[:, self.expert_cols]
+        return expert_pred
 
 
 def train_epoch(
@@ -80,11 +78,11 @@ def train_epoch(
         # MSE loss
         mse_loss = mse_no_nan(y_pred, y)
         
-        # Constraint violation loss
-        constraint_loss = constraint_violation_loss(y_pred, model.projector.col_idx)
+        # Simple mass balance loss (sum should be <= 1)
+        mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.0).mean()
         
         # Total loss
-        loss = mse_loss + lambda_h * constraint_loss
+        loss = mse_loss + lambda_h * mass_balance_penalty
         
         # Backward pass
         optimizer.zero_grad()
@@ -93,7 +91,7 @@ def train_epoch(
         
         total_loss += loss.item()
         total_mse += mse_loss.item()
-        total_constraint += constraint_loss.item()
+        total_constraint += mass_balance_penalty.item()
         n_batches += 1
     
     return {
@@ -128,15 +126,15 @@ def validate_epoch(
             # MSE loss
             mse_loss = mse_no_nan(y_pred, y)
             
-            # Constraint violation loss
-            constraint_loss = constraint_violation_loss(y_pred, model.projector.col_idx)
+            # Simple mass balance loss (sum should be <= 1)
+            mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.0).mean()
             
             # Total loss
-            loss = mse_loss + lambda_h * constraint_loss
+            loss = mse_loss + lambda_h * mass_balance_penalty
             
             total_loss += loss.item()
             total_mse += mse_loss.item()
-            total_constraint += constraint_loss.item()
+            total_constraint += mass_balance_penalty.item()
             n_batches += 1
     
     return {
@@ -215,7 +213,7 @@ def train_expert(
     model = ExpertModel(encoder, expert_head, projector, exp_cols).to(device)
     
     # Optimizer (only expert head parameters)
-    optimizer = optim.AdamW(expert_head.parameters(), lr=args.lr)
+    optimizer = optim.AdamW(expert_head.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
     # Training setup
     metrics = MetricsTracker()
@@ -273,11 +271,12 @@ def main():
     parser = argparse.ArgumentParser(description="Train individual experts")
     parser.add_argument("--encoder_path", type=str, default="models/pretrain/pretrained_encoder.pt", help="Path to pretrained encoder")
     parser.add_argument("--output_dir", type=str, default="models/experts", help="Output directory")
-    parser.add_argument("--epochs", type=int, default=50, help="Number of epochs")
-    parser.add_argument("--batch_size", type=int, default=32, help="Batch size")
-    parser.add_argument("--lr", type=float, default=1e-3, help="Learning rate")
-    parser.add_argument("--hidden_dim", type=int, default=256, help="Hidden dimension")
-    parser.add_argument("--n_layers", type=int, default=8, help="Number of encoder layers")
+    parser.add_argument("--epochs", type=int, default=100, help="Number of epochs")
+    parser.add_argument("--batch_size", type=int, default=64, help="Batch size")
+    parser.add_argument("--lr", type=float, default=5e-4, help="Learning rate")
+    parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay for optimizer")
+    parser.add_argument("--hidden_dim", type=int, default=512, help="Hidden dimension")
+    parser.add_argument("--n_layers", type=int, default=10, help="Number of encoder layers")
     parser.add_argument("--lambda_h", type=float, default=100.0, help="Constraint loss weight")
     parser.add_argument("--val_split", type=float, default=0.2, help="Validation split")
     parser.add_argument("--patience", type=int, default=10, help="Early stopping patience")

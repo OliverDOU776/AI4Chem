@@ -15,6 +15,19 @@ from .soft import (
     total_soft_loss
 )
 
+from .soft_constraints import (
+    soft_project_chem,
+    constraint_penalty_loss,
+    soft_mass_balance_loss
+)
+
+from .adaptive_constraints import (
+    adaptive_constraint_weights,
+    hierarchical_constraint_loss,
+    smooth_constraint_penalty,
+    smooth_threshold_penalty
+)
+
 __all__ = [
     'project_chem',
     'mass_balance_loss',
@@ -22,5 +35,12 @@ __all__ = [
     'soft_penalty',
     'styrene_penalty',
     'aromatics_penalty',
-    'total_soft_loss'
+    'total_soft_loss',
+    'soft_project_chem',
+    'constraint_penalty_loss',
+    'soft_mass_balance_loss',
+    'adaptive_constraint_weights',
+    'hierarchical_constraint_loss',
+    'smooth_constraint_penalty',
+    'smooth_threshold_penalty'
 ] 

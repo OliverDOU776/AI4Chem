@@ -1,12 +1,16 @@
 """
-Dataset loading utilities for PC-MG-MoE system.
+from pathlib import Path
+import pandas as pd
+from typing import List, Tuple, Dict, Any
+import torch
+from torch.utils.data import Datasett loading utilities for PC-MG-MoE system.
 """
 
 from pathlib import Path
 import pandas as pd
 from typing import List, Tuple, Dict, Any
 import torch
-from torch.utils.data import Dataset
+from torch.utils.data import Dataset, DataLoader
 
 
 def load_dataset(xlsx_path: Path) -> Tuple[pd.DataFrame, List[str], List[str]]:
@@ -16,9 +20,16 @@ def load_dataset(xlsx_path: Path) -> Tuple[pd.DataFrame, List[str], List[str]]:
     • inputs = first 7 columns (PE…Catalyst)
     • outputs = remaining columns (2–4 depending on file)
     Returns (df, input_cols, output_cols).
-    Values are cast to float32.
+    Values are cast to float32, with categorical 'Catalyst' column handled properly.
     """
     df = pd.read_excel(xlsx_path, engine="openpyxl")
+    
+    # Handle categorical 'Catalyst' column if it exists
+    if 'Catalyst' in df.columns:
+        # Convert 'Yes'/'No' to 1/0, keep NaN as NaN
+        df['Catalyst'] = df['Catalyst'].map({'Yes': 1.0, 'No': 0.0})
+    
+    # Now convert all columns to float32
     df = df.astype("float32")
     input_cols = list(df.columns[:7])
     output_cols = list(df.columns[7:])
@@ -115,4 +126,96 @@ def create_missing_mask(x: torch.Tensor) -> torch.Tensor:
 
 def create_ps_mask(x: torch.Tensor, ps_col_idx: int = 2) -> torch.Tensor:
     """Create polystyrene mask (True for PS samples)."""
-    return x[:, ps_col_idx] > 0 
+    return x[:, ps_col_idx] > 0
+
+
+def create_normalized_dataloader(
+    df: pd.DataFrame, 
+    input_cols: List[str], 
+    output_cols: List[str],
+    normalizer,  # DataNormalizer type hint removed to avoid import
+    batch_size: int = 32,
+    shuffle: bool = True
+):
+    """
+    Create a DataLoader with normalized data.
+    
+    Args:
+        df: DataFrame with input/output data
+        input_cols: List of input column names
+        output_cols: List of output column names  
+        normalizer: Fitted DataNormalizer
+        batch_size: Batch size for DataLoader
+        shuffle: Whether to shuffle data
+        
+    Returns:
+        DataLoader with normalized data
+    """
+    from torch.utils.data import DataLoader
+    
+    # Convert to tensors
+    X = torch.tensor(df[input_cols].values, dtype=torch.float32)
+    y = torch.tensor(df[output_cols].values, dtype=torch.float32)
+    
+    # Normalize
+    X_norm = normalizer.normalize_inputs(X)
+    y_norm = normalizer.normalize_outputs(y)
+    
+    # Create dataset
+    class NormalizedDataset(Dataset):
+        def __init__(self, X_norm, y_norm, X_orig):
+            self.X_norm = X_norm
+            self.y_norm = y_norm
+            self.X_orig = X_orig  # Keep original for missing mask
+            
+        def __len__(self):
+            return len(self.X_norm)
+            
+        def __getitem__(self, idx):
+            return {
+                "x": self.X_norm[idx],
+                "y": self.y_norm[idx], 
+                "missing_mask": torch.isnan(self.X_orig[idx]).float(),
+                "ps_mask": self.X_orig[idx, 2] > 0  # PS column
+            }
+    
+    dataset = NormalizedDataset(X_norm, y_norm, X)
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
+
+
+def get_normalized_dataloaders(
+    train_datasets: Dict,
+    val_datasets: Dict,
+    normalizer = None,  # DataNormalizer type hint removed
+    batch_size: int = 32
+):
+    """
+    Create normalized DataLoaders for all datasets.
+    
+    Args:
+        train_datasets: Dict of training datasets
+        val_datasets: Dict of validation datasets
+        normalizer: Optional pre-fitted normalizer
+        batch_size: Batch size
+        
+    Returns:
+        (train_loaders, val_loaders, normalizer)
+    """
+    if normalizer is None:
+        from .normalizer import get_normalizer
+        normalizer = get_normalizer(train_datasets)
+    
+    train_loaders = {}
+    val_loaders = {}
+    
+    for name, (df, input_cols, output_cols) in train_datasets.items():
+        train_loaders[name] = create_normalized_dataloader(
+            df, input_cols, output_cols, normalizer, batch_size, shuffle=True
+        )
+    
+    for name, (df, input_cols, output_cols) in val_datasets.items():
+        val_loaders[name] = create_normalized_dataloader(
+            df, input_cols, output_cols, normalizer, batch_size, shuffle=False
+        )
+    
+    return train_loaders, val_loaders, normalizer

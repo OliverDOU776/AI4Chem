@@ -12,8 +12,18 @@ from .encoder import SharedEncoder, MaskedSharedEncoder
 from .expert import ExpertHead, ExpertEnsemble
 from .mas_gate import MASGate
 from .projection import ProjectionLayer
-from ..io.dataset import get_global_column_mapping, get_expert_column_indices
-from ..rules.soft import soft_penalty
+import sys
+from pathlib import Path
+
+# Add the parent directory to the path to allow absolute imports
+src_path = str(Path(__file__).parent.parent)
+if src_path not in sys.path:
+    sys.path.append(src_path)
+
+from data_io.dataset import get_global_column_mapping, get_expert_column_indices
+from rules.soft import soft_penalty
+from rules.soft_constraints import soft_project_chem, constraint_penalty_loss
+from rules.adaptive_constraints import hierarchical_constraint_loss, adaptive_constraint_weights
 
 
 class ChemMoE(nn.Module):
@@ -56,18 +66,22 @@ class ChemMoE(nn.Module):
         if expert_out_dims is None:
             expert_out_dims = [len(cols) for cols in self.exp_cols]
         
+        # Filter kwargs for different components
+        encoder_kwargs = {k: v for k, v in kwargs.items() if k in ['n_layers', 'dropout_p']}
+        gate_kwargs = {k: v for k, v in kwargs.items() if k in ['top_k', 'temperature', 'hidden_dim']}
+        
         # Initialize components
         if use_masked_encoder:
             self.encoder = MaskedSharedEncoder(
                 in_dim=input_dim,
                 hidden_dim=encoder_dim,
-                **kwargs
+                **encoder_kwargs
             )
         else:
             self.encoder = SharedEncoder(
                 in_dim=input_dim,
                 hidden_dim=encoder_dim,
-                **kwargs
+                **encoder_kwargs
             )
         
         # Create expert heads
@@ -81,7 +95,7 @@ class ChemMoE(nn.Module):
             encoder_dim=encoder_dim,
             input_dim=input_dim,
             n_experts=n_experts,
-            **kwargs
+            **gate_kwargs
         )
         
         # Projection layer for constraints
@@ -108,6 +122,9 @@ class ChemMoE(nn.Module):
             y: (B, global_output_dim) final predictions
             alpha_soft: (B, n_experts) soft routing weights
         """
+        # Store x for constraint handling in compute_loss
+        self.last_x = x
+        
         batch_size = x.size(0)
         
         # Create missing mask if not provided
@@ -132,10 +149,9 @@ class ChemMoE(nn.Module):
             # Get expert prediction
             expert_pred = expert(z)  # (B, expert_out_dim)
             
-            # Create full-dimensional output filled with NaN
-            full_output = torch.full(
+            # Create full-dimensional output filled with zeros
+            full_output = torch.zeros(
                 (batch_size, self.global_output_dim),
-                float('nan'),
                 device=x.device,
                 dtype=x.dtype
             )
@@ -149,23 +165,24 @@ class ChemMoE(nn.Module):
         # Stack expert outputs and weight by routing
         expert_stack = torch.stack(expert_outputs, dim=2)  # (B, global_output_dim, n_experts)
         
-        # Weighted aggregation
-        alpha_expanded = alpha_hard.unsqueeze(1)  # (B, 1, n_experts)
-        y_raw = (expert_stack * alpha_expanded).sum(dim=2)  # (B, global_output_dim)
+        # Weighted aggregation using soft routing weights
+        alpha_expanded = alpha_soft.unsqueeze(1)  # (B, 1, n_experts) - use soft weights
+        y_final = (expert_stack * alpha_expanded).sum(dim=2)  # (B, global_output_dim)
         
-        # Handle NaN values in aggregation
-        # For each output dimension, use the prediction from the expert that predicts it
-        # and has non-zero routing weight
-        y_final = torch.zeros_like(y_raw)
-        for i, expert_cols in enumerate(self.exp_cols):
-            # Get samples routed to this expert
-            expert_mask = alpha_hard[:, i] > 0  # (B,)
-            if expert_mask.any():
-                # Use this expert's predictions for its columns
-                y_final[expert_mask, expert_cols] = expert_outputs[i][expert_mask, expert_cols]
+        # Apply chemical constraints with appropriate strength
+        # Higher strength during inference, lower during training
+        strength = 0.8 if not self.training else 0.2
         
-        # Apply chemical constraints
-        y_projected = self.projector(y_final)
+        # Extract PS mask from PS values if not provided
+        if ps_mask is None:
+            # PS is the 3rd input feature (index 2)
+            ps_col_idx = 2
+            ps_mask = x[:, ps_col_idx] > 0
+        
+        # Store the input for later constraint calculations
+        self.last_x = x
+            
+        y_projected = soft_project_chem(y_final, self.col_idx, strength=strength, ps_mask=ps_mask)
         
         return y_projected, alpha_soft
     
@@ -177,7 +194,8 @@ class ChemMoE(nn.Module):
         ps_mask: Optional[torch.Tensor] = None,
         lambda_mse: float = 1.0,
         lambda_soft: float = 0.1,
-        lambda_balance: float = 0.01
+        lambda_balance: float = 0.01,
+        lambda_constraints: float = 0.1
     ) -> Dict[str, torch.Tensor]:
         """
         Compute total loss including MSE, soft penalties, and routing loss.
@@ -190,6 +208,7 @@ class ChemMoE(nn.Module):
             lambda_mse: weight for MSE loss
             lambda_soft: weight for soft penalty loss
             lambda_balance: weight for load balancing loss
+            lambda_constraints: weight for chemical constraints
             
         Returns:
             losses: dictionary of loss components
@@ -201,19 +220,54 @@ class ChemMoE(nn.Module):
         mse_loss = ((y_pred[valid_mask] - y_true[valid_mask]) ** 2).mean()
         losses['mse'] = lambda_mse * mse_loss
         
-        # Soft penalty loss for PS samples
-        if ps_mask is not None:
-            soft_loss = soft_penalty(y_pred, self.col_idx, ps_mask)
-            losses['soft'] = lambda_soft * soft_loss
-        else:
-            losses['soft'] = torch.tensor(0.0, device=y_pred.device)
+        # No separate soft penalty needed - now handled in constraint_penalty_loss
         
         # Load balancing loss
         balance_loss = self.gate.compute_load_balance_loss(alpha_soft)
         losses['balance'] = lambda_balance * balance_loss
         
+        # Extract PVC mask if available
+        pvc_mask = None
+        if hasattr(self, 'last_x') and self.last_x is not None:
+            # PVC is the 4th input (index 3)
+            pvc_col_idx = 3
+            pvc_mask = self.last_x[:, pvc_col_idx] > 0
+            
+            # Make sure PS mask is also derived from input if not provided
+            if ps_mask is None:
+                ps_col_idx = 2
+                ps_mask = self.last_x[:, ps_col_idx] > 0
+        
+        # Use hierarchical constraint loss with adaptive weights
+        base_weights = {
+            'mass_balance': 1.0,
+            'non_negativity': 10.0,
+            'h2_balance': 1.0,
+            'h3_upper': 1.0,
+            'h3_lower': 1.0,
+            'pvc_styrene': 5.0,
+            'ps_styrene': 2.0,
+            'ps_aromatics': 2.0
+        }
+        
+        # Scale weights based on constraint importance * lambda_constraints
+        scaled_weights = {k: v * lambda_constraints for k, v in base_weights.items()}
+        
+        constraint_loss, constraint_penalties = hierarchical_constraint_loss(
+            y_pred, self.col_idx,
+            ps_mask=ps_mask,
+            pvc_mask=pvc_mask,
+            weights=scaled_weights
+        )
+        
+        losses['constraints'] = constraint_loss
+        
+        # Add individual constraint components for monitoring
+        for name, penalty in constraint_penalties.items():
+            losses[f'constraint_{name}'] = penalty
+            
         # Total loss
-        losses['total'] = sum(losses.values())
+        losses['total'] = losses['mse'] + losses['constraints'] + losses['balance']
         
         return losses
     

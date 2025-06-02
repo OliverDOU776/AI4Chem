@@ -13,7 +13,7 @@ from typing import Tuple
 import argparse
 
 from model.encoder import MaskedSharedEncoder
-from io.dataset import load_dataset
+from data_io.dataset import load_dataset
 from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping
 
 
@@ -51,8 +51,8 @@ def create_masked_data(x: torch.Tensor, mask_prob: float = 0.15) -> Tuple[torch.
     """
     batch_size, n_features = x.shape
     
-    # Create random mask
-    mask = torch.rand(batch_size, n_features) < mask_prob
+    # Create random mask on the same device as input
+    mask = torch.rand(batch_size, n_features, device=x.device) < mask_prob
     
     # Don't mask already missing values
     already_missing = torch.isnan(x)
@@ -132,11 +132,12 @@ def main():
     parser = argparse.ArgumentParser(description="Pretrain encoder with masked reconstruction")
     parser.add_argument("--data_path", type=str, default="data/raw/all.xlsx", help="Path to full dataset")
     parser.add_argument("--output_dir", type=str, default="models/pretrain", help="Output directory")
-    parser.add_argument("--epochs", type=int, default=10, help="Number of epochs")
-    parser.add_argument("--batch_size", type=int, default=32, help="Batch size")
-    parser.add_argument("--lr", type=float, default=1e-3, help="Learning rate")
-    parser.add_argument("--hidden_dim", type=int, default=256, help="Hidden dimension")
-    parser.add_argument("--n_layers", type=int, default=8, help="Number of encoder layers")
+    parser.add_argument("--epochs", type=int, default=20, help="Number of epochs")
+    parser.add_argument("--batch_size", type=int, default=64, help="Batch size")
+    parser.add_argument("--lr", type=float, default=5e-4, help="Learning rate")
+    parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay for optimizer")
+    parser.add_argument("--hidden_dim", type=int, default=512, help="Hidden dimension")
+    parser.add_argument("--n_layers", type=int, default=10, help="Number of encoder layers")
     parser.add_argument("--mask_prob", type=float, default=0.15, help="Masking probability")
     parser.add_argument("--val_split", type=float, default=0.2, help="Validation split")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
@@ -178,7 +179,7 @@ def main():
         n_layers=args.n_layers
     ).to(device)
     
-    optimizer = optim.AdamW(model.parameters(), lr=args.lr)
+    optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
     # Training setup
     metrics = MetricsTracker()

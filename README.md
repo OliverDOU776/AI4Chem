@@ -51,6 +51,10 @@ git clone <repository-url>
 cd AI4Chem
 
 # Install dependencies
+python3 -m venv venv
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+# Install required packages
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
@@ -123,26 +127,50 @@ predictions, metadata = model.predict(df)
 ### Stage 0: Encoder Pretraining
 - **Objective**: Learn robust feature representations
 - **Method**: Masked feature reconstruction (15% masking)
-- **Duration**: ~10 epochs
+- **Duration**: ~20 epochs
 - **Output**: `models/pretrain/pretrained_encoder.pt`
 
 ### Stage 1: Expert Training
 - **Objective**: Train specialized experts for each sub-dataset
 - **Method**: Freeze encoder, train expert heads with constraint penalties
-- **Duration**: ~50 epochs per expert
+- **Duration**: ~100 epochs per expert
 - **Output**: `models/experts/expert_*/best_expert.pt`
 
 ### Stage 2: Gate Training
 - **Objective**: Learn optimal sample routing
 - **Method**: Freeze encoder + experts, train MAS-Gate
-- **Duration**: ~30 epochs
+- **Duration**: ~50 epochs
 - **Output**: `models/gate/best_gate.pt`
 
 ### Stage 3: Joint Fine-tuning
 - **Objective**: End-to-end optimization with all constraints
 - **Method**: Unfreeze all components, joint training
-- **Duration**: ~100 epochs
+- **Duration**: ~50 epochs
 - **Output**: `models/joint/best_model.pt`
+
+## ⚙️ Optimized Training Configuration
+
+The system uses the following optimized hyperparameters for improved performance:
+
+### Model Architecture
+- **Hidden Dimension**: 512 (increased from 256)
+- **Encoder Layers**: 10 (increased from 8)
+- **Batch Size**: 64 (increased from 32)
+
+### Training Parameters
+- **Learning Rates**:
+  - Pretraining: 5e-4 (reduced from 1e-3)
+  - Expert Training: 5e-4 (reduced from 1e-3)
+  - Gate Training: 5e-4 (reduced from 1e-3)
+  - Joint Training: 5e-5 (reduced from 1e-4)
+- **Weight Decay**: 1e-5 (added for regularization)
+- **Early Stopping**: Patience of 10-15 epochs
+
+### Performance Improvements
+- Larger model capacity for better representation learning
+- Lower learning rates for more stable training
+- Regularization to prevent overfitting
+- Extended training for better convergence
 
 ## 📈 Key Features
 

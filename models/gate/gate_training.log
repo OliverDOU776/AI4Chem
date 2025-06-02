@@ -1,0 +1,243 @@
+2025-06-02 13:35:28,770 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 13:35:28,944 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 13:35:28,949 - gate_training - INFO - Loaded expert 1
+2025-06-02 13:35:28,951 - gate_training - INFO - Loaded expert 2
+2025-06-02 13:35:28,953 - gate_training - INFO - Loaded expert 3
+2025-06-02 13:35:28,955 - gate_training - INFO - Loaded expert 4
+2025-06-02 13:35:29,764 - gate_training - INFO - Gate has 50820 trainable parameters
+2025-06-02 13:36:23,425 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 13:36:23,602 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 13:36:23,604 - gate_training - INFO - Loaded expert 1
+2025-06-02 13:36:23,607 - gate_training - INFO - Loaded expert 2
+2025-06-02 13:36:23,609 - gate_training - INFO - Loaded expert 3
+2025-06-02 13:36:23,611 - gate_training - INFO - Loaded expert 4
+2025-06-02 13:36:24,459 - gate_training - INFO - Gate has 50820 trainable parameters
+2025-06-02 13:37:54,363 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 13:37:54,566 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 13:37:54,574 - gate_training - INFO - Loaded expert 1
+2025-06-02 13:37:54,580 - gate_training - INFO - Loaded expert 2
+2025-06-02 13:37:54,594 - gate_training - INFO - Loaded expert 3
+2025-06-02 13:37:54,609 - gate_training - INFO - Loaded expert 4
+2025-06-02 13:37:55,610 - gate_training - INFO - Gate has 50820 trainable parameters
+2025-06-02 13:37:56,164 - gate_training - INFO - Epoch 1/3: train_loss=2102.240106, val_loss=2594.038000, val_mse=2594.051868
+2025-06-02 13:37:56,350 - gate_training - INFO - Epoch 2/3: train_loss=2115.655254, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:37:56,545 - gate_training - INFO - Epoch 3/3: train_loss=2118.365287, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:37:56,549 - gate_training - INFO - Gate training completed!
+2025-06-02 13:38:44,773 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 13:38:45,022 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 13:38:45,036 - gate_training - INFO - Loaded expert 1
+2025-06-02 13:38:45,052 - gate_training - INFO - Loaded expert 2
+2025-06-02 13:38:45,067 - gate_training - INFO - Loaded expert 3
+2025-06-02 13:38:45,083 - gate_training - INFO - Loaded expert 4
+2025-06-02 13:38:46,005 - gate_training - INFO - Gate has 50820 trainable parameters
+2025-06-02 13:38:46,561 - gate_training - INFO - Epoch 1/3: train_loss=2102.240106, val_loss=2594.038000, val_mse=2594.051868
+2025-06-02 13:38:46,751 - gate_training - INFO - Epoch 2/3: train_loss=2115.655254, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:38:46,936 - gate_training - INFO - Epoch 3/3: train_loss=2118.365287, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:38:46,941 - gate_training - INFO - Gate training completed!
+2025-06-02 13:41:25,715 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 13:41:25,889 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 13:41:25,894 - gate_training - INFO - Loaded expert 1
+2025-06-02 13:41:25,896 - gate_training - INFO - Loaded expert 2
+2025-06-02 13:41:25,898 - gate_training - INFO - Loaded expert 3
+2025-06-02 13:41:25,900 - gate_training - INFO - Loaded expert 4
+2025-06-02 13:41:26,709 - gate_training - INFO - Gate has 50820 trainable parameters
+2025-06-02 13:41:27,181 - gate_training - INFO - Epoch 1/3: train_loss=2102.240106, val_loss=2594.038000, val_mse=2594.051868
+2025-06-02 13:41:27,351 - gate_training - INFO - Epoch 2/3: train_loss=2115.655254, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:41:27,521 - gate_training - INFO - Epoch 3/3: train_loss=2118.365287, val_loss=2594.037976, val_mse=2594.051868
+2025-06-02 13:41:27,525 - gate_training - INFO - Gate training completed!
+2025-06-02 14:01:21,690 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 14:01:21,890 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 14:01:21,893 - gate_training - INFO - Loaded expert 1
+2025-06-02 14:01:21,896 - gate_training - INFO - Loaded expert 2
+2025-06-02 14:01:21,899 - gate_training - INFO - Loaded expert 3
+2025-06-02 14:01:21,901 - gate_training - INFO - Loaded expert 4
+2025-06-02 14:01:22,704 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 14:01:23,130 - gate_training - INFO - Epoch 1/2: train_loss=2114.413298, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 14:01:23,237 - gate_training - INFO - Epoch 2/2: train_loss=2128.865144, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 14:01:23,245 - gate_training - INFO - Gate training completed!
+2025-06-02 14:04:31,952 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=5, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 14:04:32,149 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 14:04:32,152 - gate_training - INFO - Loaded expert 1
+2025-06-02 14:04:32,155 - gate_training - INFO - Loaded expert 2
+2025-06-02 14:04:32,158 - gate_training - INFO - Loaded expert 3
+2025-06-02 14:04:32,173 - gate_training - INFO - Loaded expert 4
+2025-06-02 14:04:33,044 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 14:04:33,448 - gate_training - INFO - Epoch 1/5: train_loss=2114.413144, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 14:04:33,556 - gate_training - INFO - Epoch 2/5: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 14:04:33,663 - gate_training - INFO - Epoch 3/5: train_loss=2095.131489, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 14:04:33,768 - gate_training - INFO - Epoch 4/5: train_loss=2121.293078, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 14:04:33,873 - gate_training - INFO - Epoch 5/5: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 14:04:33,877 - gate_training - INFO - Gate training completed!
+2025-06-02 19:23:30,274 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=5, batch_size=128, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 19:23:30,468 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 19:23:30,474 - gate_training - INFO - Loaded expert 1
+2025-06-02 19:23:30,477 - gate_training - INFO - Loaded expert 2
+2025-06-02 19:23:30,480 - gate_training - INFO - Loaded expert 3
+2025-06-02 19:23:30,482 - gate_training - INFO - Loaded expert 4
+2025-06-02 19:23:31,321 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 19:23:31,696 - gate_training - INFO - Epoch 1/5: train_loss=2119.059326, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:23:31,787 - gate_training - INFO - Epoch 2/5: train_loss=2150.633069, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:23:31,868 - gate_training - INFO - Epoch 3/5: train_loss=2071.328162, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:23:31,948 - gate_training - INFO - Epoch 4/5: train_loss=2130.334668, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:23:32,028 - gate_training - INFO - Epoch 5/5: train_loss=2124.860803, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:23:32,055 - gate_training - INFO - Gate training completed!
+2025-06-02 19:39:27,661 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 19:39:27,856 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 19:39:27,859 - gate_training - INFO - Loaded expert 1
+2025-06-02 19:39:27,861 - gate_training - INFO - Loaded expert 2
+2025-06-02 19:39:27,864 - gate_training - INFO - Loaded expert 3
+2025-06-02 19:39:27,867 - gate_training - INFO - Loaded expert 4
+2025-06-02 19:39:28,674 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 19:39:29,076 - gate_training - INFO - Epoch 1/3: train_loss=2114.413279, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 19:39:29,185 - gate_training - INFO - Epoch 2/3: train_loss=2128.865132, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:39:29,292 - gate_training - INFO - Epoch 3/3: train_loss=2095.131528, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:39:29,297 - gate_training - INFO - Gate training completed!
+2025-06-02 19:53:15,683 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=5, batch_size=128, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 19:53:15,883 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 19:53:15,886 - gate_training - INFO - Loaded expert 1
+2025-06-02 19:53:15,889 - gate_training - INFO - Loaded expert 2
+2025-06-02 19:53:15,892 - gate_training - INFO - Loaded expert 3
+2025-06-02 19:53:15,895 - gate_training - INFO - Loaded expert 4
+2025-06-02 19:53:16,695 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 19:53:17,072 - gate_training - INFO - Epoch 1/5: train_loss=2119.059326, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:53:17,149 - gate_training - INFO - Epoch 2/5: train_loss=2150.633069, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:53:17,222 - gate_training - INFO - Epoch 3/5: train_loss=2071.328162, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:53:17,294 - gate_training - INFO - Epoch 4/5: train_loss=2130.334668, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:53:17,366 - gate_training - INFO - Epoch 5/5: train_loss=2124.860803, val_loss=2279.959798, val_mse=2279.973714
+2025-06-02 19:53:17,370 - gate_training - INFO - Gate training completed!
+2025-06-02 19:56:11,305 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=50, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 19:56:11,501 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 19:56:11,504 - gate_training - INFO - Loaded expert 1
+2025-06-02 19:56:11,506 - gate_training - INFO - Loaded expert 2
+2025-06-02 19:56:11,509 - gate_training - INFO - Loaded expert 3
+2025-06-02 19:56:11,512 - gate_training - INFO - Loaded expert 4
+2025-06-02 19:56:12,322 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 19:56:12,729 - gate_training - INFO - Epoch 1/50: train_loss=2114.413157, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 19:56:12,840 - gate_training - INFO - Epoch 2/50: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:12,950 - gate_training - INFO - Epoch 3/50: train_loss=2095.131476, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,056 - gate_training - INFO - Epoch 4/50: train_loss=2121.293091, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,164 - gate_training - INFO - Epoch 5/50: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,268 - gate_training - INFO - Epoch 6/50: train_loss=2110.790097, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,373 - gate_training - INFO - Epoch 7/50: train_loss=2125.075189, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,477 - gate_training - INFO - Epoch 8/50: train_loss=2130.862369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,581 - gate_training - INFO - Epoch 9/50: train_loss=2113.226813, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,687 - gate_training - INFO - Epoch 10/50: train_loss=2100.942068, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,791 - gate_training - INFO - Epoch 11/50: train_loss=2098.151393, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,896 - gate_training - INFO - Epoch 12/50: train_loss=2103.622051, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 19:56:13,899 - gate_training - INFO - Early stopping at epoch 12
+2025-06-02 19:56:13,900 - gate_training - INFO - Gate training completed!
+2025-06-02 20:03:01,805 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:03:02,000 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:03:02,003 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:03:02,006 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:03:02,009 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:03:02,011 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:03:02,818 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:03:03,222 - gate_training - INFO - Epoch 1/3: train_loss=2114.413279, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:03:03,328 - gate_training - INFO - Epoch 2/3: train_loss=2128.865132, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:03:03,438 - gate_training - INFO - Epoch 3/3: train_loss=2095.131528, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:03:03,442 - gate_training - INFO - Gate training completed!
+2025-06-02 20:04:32,396 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:04:32,593 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:04:32,596 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:04:32,599 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:04:32,614 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:04:32,617 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:04:33,425 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:04:33,829 - gate_training - INFO - Epoch 1/2: train_loss=2114.413298, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:04:33,936 - gate_training - INFO - Epoch 2/2: train_loss=2128.865144, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:04:33,942 - gate_training - INFO - Gate training completed!
+2025-06-02 20:06:04,224 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:06:04,424 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:06:04,427 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:06:04,430 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:06:04,433 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:06:04,436 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:06:05,251 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:06:05,660 - gate_training - INFO - Epoch 1/2: train_loss=2114.413298, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:06:05,773 - gate_training - INFO - Epoch 2/2: train_loss=2128.865144, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:06:05,780 - gate_training - INFO - Gate training completed!
+2025-06-02 20:28:46,686 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=30, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:28:46,887 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:28:46,891 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:28:46,894 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:28:46,897 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:28:46,899 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:28:47,705 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:28:48,115 - gate_training - INFO - Epoch 1/30: train_loss=2114.413157, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:28:48,225 - gate_training - INFO - Epoch 2/30: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,333 - gate_training - INFO - Epoch 3/30: train_loss=2095.131476, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,439 - gate_training - INFO - Epoch 4/30: train_loss=2121.293091, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,548 - gate_training - INFO - Epoch 5/30: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,652 - gate_training - INFO - Epoch 6/30: train_loss=2110.790097, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,759 - gate_training - INFO - Epoch 7/30: train_loss=2125.075189, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,863 - gate_training - INFO - Epoch 8/30: train_loss=2130.862369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:48,966 - gate_training - INFO - Epoch 9/30: train_loss=2113.226813, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:49,071 - gate_training - INFO - Epoch 10/30: train_loss=2100.942068, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:49,175 - gate_training - INFO - Epoch 11/30: train_loss=2098.151393, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:49,279 - gate_training - INFO - Epoch 12/30: train_loss=2103.622051, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:28:49,281 - gate_training - INFO - Early stopping at epoch 12
+2025-06-02 20:28:49,283 - gate_training - INFO - Gate training completed!
+2025-06-02 20:37:07,260 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=30, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:37:07,469 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:37:07,473 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:37:07,476 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:37:07,478 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:37:07,481 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:37:08,298 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:37:08,708 - gate_training - INFO - Epoch 1/30: train_loss=2114.413157, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:37:08,816 - gate_training - INFO - Epoch 2/30: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:08,924 - gate_training - INFO - Epoch 3/30: train_loss=2095.131476, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,032 - gate_training - INFO - Epoch 4/30: train_loss=2121.293091, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,138 - gate_training - INFO - Epoch 5/30: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,246 - gate_training - INFO - Epoch 6/30: train_loss=2110.790097, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,352 - gate_training - INFO - Epoch 7/30: train_loss=2125.075189, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,459 - gate_training - INFO - Epoch 8/30: train_loss=2130.862369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,568 - gate_training - INFO - Epoch 9/30: train_loss=2113.226813, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,677 - gate_training - INFO - Epoch 10/30: train_loss=2100.942068, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,784 - gate_training - INFO - Epoch 11/30: train_loss=2098.151393, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,891 - gate_training - INFO - Epoch 12/30: train_loss=2103.622051, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:37:09,893 - gate_training - INFO - Early stopping at epoch 12
+2025-06-02 20:37:09,895 - gate_training - INFO - Gate training completed!
+2025-06-02 20:45:00,929 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=30, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 20:45:01,123 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 20:45:01,126 - gate_training - INFO - Loaded expert 1
+2025-06-02 20:45:01,129 - gate_training - INFO - Loaded expert 2
+2025-06-02 20:45:01,132 - gate_training - INFO - Loaded expert 3
+2025-06-02 20:45:01,135 - gate_training - INFO - Loaded expert 4
+2025-06-02 20:45:01,970 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 20:45:02,374 - gate_training - INFO - Epoch 1/30: train_loss=2114.413157, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 20:45:02,482 - gate_training - INFO - Epoch 2/30: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:02,589 - gate_training - INFO - Epoch 3/30: train_loss=2095.131476, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:02,693 - gate_training - INFO - Epoch 4/30: train_loss=2121.293091, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:02,798 - gate_training - INFO - Epoch 5/30: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:02,906 - gate_training - INFO - Epoch 6/30: train_loss=2110.790097, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,010 - gate_training - INFO - Epoch 7/30: train_loss=2125.075189, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,113 - gate_training - INFO - Epoch 8/30: train_loss=2130.862369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,217 - gate_training - INFO - Epoch 9/30: train_loss=2113.226813, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,320 - gate_training - INFO - Epoch 10/30: train_loss=2100.942068, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,424 - gate_training - INFO - Epoch 11/30: train_loss=2098.151393, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,527 - gate_training - INFO - Epoch 12/30: train_loss=2103.622051, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 20:45:03,530 - gate_training - INFO - Early stopping at epoch 12
+2025-06-02 20:45:03,531 - gate_training - INFO - Gate training completed!
+2025-06-02 21:00:14,146 - gate_training - INFO - Starting gate training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', output_dir='models/gate', epochs=30, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_entropy=0.01, val_split=0.2, patience=10, seed=42)
+2025-06-02 21:00:14,342 - gate_training - INFO - Loaded pretrained encoder
+2025-06-02 21:00:14,345 - gate_training - INFO - Loaded expert 1
+2025-06-02 21:00:14,348 - gate_training - INFO - Loaded expert 2
+2025-06-02 21:00:14,350 - gate_training - INFO - Loaded expert 3
+2025-06-02 21:00:14,353 - gate_training - INFO - Loaded expert 4
+2025-06-02 21:00:15,163 - gate_training - INFO - Gate has 83588 trainable parameters
+2025-06-02 21:00:15,566 - gate_training - INFO - Epoch 1/30: train_loss=2114.413157, val_loss=2270.224854, val_mse=2270.238525
+2025-06-02 21:00:15,675 - gate_training - INFO - Epoch 2/30: train_loss=2128.865112, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:15,787 - gate_training - INFO - Epoch 3/30: train_loss=2095.131476, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:15,900 - gate_training - INFO - Epoch 4/30: train_loss=2121.293091, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,006 - gate_training - INFO - Epoch 5/30: train_loss=2116.973369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,116 - gate_training - INFO - Epoch 6/30: train_loss=2110.790097, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,228 - gate_training - INFO - Epoch 7/30: train_loss=2125.075189, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,339 - gate_training - INFO - Epoch 8/30: train_loss=2130.862369, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,448 - gate_training - INFO - Epoch 9/30: train_loss=2113.226813, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,556 - gate_training - INFO - Epoch 10/30: train_loss=2100.942068, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,662 - gate_training - INFO - Epoch 11/30: train_loss=2098.151393, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,767 - gate_training - INFO - Epoch 12/30: train_loss=2103.622051, val_loss=2270.224609, val_mse=2270.238525
+2025-06-02 21:00:16,770 - gate_training - INFO - Early stopping at epoch 12
+2025-06-02 21:00:16,772 - gate_training - INFO - Gate training completed!

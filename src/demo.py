@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse
 
 from model.chem_moe import ChemMoE
-from io.dataset import load_dataset
+from data_io.dataset import load_dataset
 
 
 def create_sample_data():

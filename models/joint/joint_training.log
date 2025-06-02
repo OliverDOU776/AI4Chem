@@ -1,0 +1,229 @@
+2025-06-02 13:38:03,728 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=10, batch_size=32, lr=0.0001, hidden_dim=256, n_layers=8, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 13:38:04,029 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 13:38:04,030 - joint_training - INFO - Loaded expert 1
+2025-06-02 13:38:04,032 - joint_training - INFO - Loaded expert 2
+2025-06-02 13:38:04,033 - joint_training - INFO - Loaded expert 3
+2025-06-02 13:38:04,034 - joint_training - INFO - Loaded expert 4
+2025-06-02 13:38:04,035 - joint_training - INFO - Loaded trained gate
+2025-06-02 13:38:05,154 - joint_training - INFO - Model has 1112720 parameters
+2025-06-02 13:38:49,310 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=10, batch_size=32, lr=0.0001, hidden_dim=256, n_layers=8, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 13:38:49,598 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 13:38:49,599 - joint_training - INFO - Loaded expert 1
+2025-06-02 13:38:49,600 - joint_training - INFO - Loaded expert 2
+2025-06-02 13:38:49,601 - joint_training - INFO - Loaded expert 3
+2025-06-02 13:38:49,602 - joint_training - INFO - Loaded expert 4
+2025-06-02 13:38:49,603 - joint_training - INFO - Loaded trained gate
+2025-06-02 13:38:50,550 - joint_training - INFO - Model has 1112720 parameters
+2025-06-02 13:38:51,174 - joint_training - INFO - Epoch 1/10: train_loss=2102.253715, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:51,459 - joint_training - INFO - Epoch 2/10: train_loss=2115.669130, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:51,737 - joint_training - INFO - Epoch 3/10: train_loss=2118.379160, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:52,037 - joint_training - INFO - Epoch 4/10: train_loss=2110.988862, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:52,312 - joint_training - INFO - Epoch 5/10: train_loss=2115.896148, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:52,594 - joint_training - INFO - Epoch 6/10: train_loss=2117.773870, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:52,886 - joint_training - INFO - Epoch 7/10: train_loss=2113.314902, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:53,160 - joint_training - INFO - Epoch 8/10: train_loss=2114.122889, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:53,442 - joint_training - INFO - Epoch 9/10: train_loss=2118.623073, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:38:53,712 - joint_training - INFO - Epoch 10/10: train_loss=2109.380843, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:29,584 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=10, batch_size=32, lr=0.0001, hidden_dim=256, n_layers=8, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 13:41:29,859 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 13:41:29,860 - joint_training - INFO - Loaded expert 1
+2025-06-02 13:41:29,862 - joint_training - INFO - Loaded expert 2
+2025-06-02 13:41:29,863 - joint_training - INFO - Loaded expert 3
+2025-06-02 13:41:29,863 - joint_training - INFO - Loaded expert 4
+2025-06-02 13:41:29,864 - joint_training - INFO - Loaded trained gate
+2025-06-02 13:41:30,688 - joint_training - INFO - Model has 1112720 parameters
+2025-06-02 13:41:31,231 - joint_training - INFO - Epoch 1/10: train_loss=2102.253715, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:31,488 - joint_training - INFO - Epoch 2/10: train_loss=2115.669130, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:31,742 - joint_training - INFO - Epoch 3/10: train_loss=2118.379160, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:31,985 - joint_training - INFO - Epoch 4/10: train_loss=2110.988862, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:32,227 - joint_training - INFO - Epoch 5/10: train_loss=2115.896148, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:32,474 - joint_training - INFO - Epoch 6/10: train_loss=2117.773870, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:32,719 - joint_training - INFO - Epoch 7/10: train_loss=2113.314902, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:32,963 - joint_training - INFO - Epoch 8/10: train_loss=2114.122889, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:33,206 - joint_training - INFO - Epoch 9/10: train_loss=2118.623073, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:33,452 - joint_training - INFO - Epoch 10/10: train_loss=2109.380843, val_loss=2594.051868, val_mse=2594.051868, val_mass_balance=1.000000
+2025-06-02 13:41:34,699 - joint_training - INFO - Joint training completed!
+2025-06-02 14:01:25,297 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=2, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 14:03:04,005 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=1, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 14:04:05,051 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=1, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 14:04:05,350 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 14:04:05,351 - joint_training - INFO - Loaded expert 1
+2025-06-02 14:04:05,352 - joint_training - INFO - Loaded expert 2
+2025-06-02 14:04:05,353 - joint_training - INFO - Loaded expert 3
+2025-06-02 14:04:05,355 - joint_training - INFO - Loaded expert 4
+2025-06-02 14:04:05,356 - joint_training - INFO - Loaded trained gate
+2025-06-02 14:04:06,142 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 14:04:06,633 - joint_training - INFO - Epoch 1/1: train_loss=2114.426347, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:07,982 - joint_training - INFO - Joint training completed!
+2025-06-02 14:04:35,905 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 14:04:36,194 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 14:04:36,196 - joint_training - INFO - Loaded expert 1
+2025-06-02 14:04:36,197 - joint_training - INFO - Loaded expert 2
+2025-06-02 14:04:36,198 - joint_training - INFO - Loaded expert 3
+2025-06-02 14:04:36,199 - joint_training - INFO - Loaded expert 4
+2025-06-02 14:04:36,200 - joint_training - INFO - Loaded trained gate
+2025-06-02 14:04:36,989 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 14:04:37,448 - joint_training - INFO - Epoch 1/5: train_loss=2114.426347, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:37,654 - joint_training - INFO - Epoch 2/5: train_loss=2128.878823, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:37,832 - joint_training - INFO - Epoch 3/5: train_loss=2095.145270, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:38,008 - joint_training - INFO - Epoch 4/5: train_loss=2121.306949, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:38,187 - joint_training - INFO - Epoch 5/5: train_loss=2116.987247, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:04:39,601 - joint_training - INFO - Joint training completed!
+2025-06-02 14:06:00,756 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=1, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 14:06:01,049 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 14:06:01,051 - joint_training - INFO - Loaded expert 1
+2025-06-02 14:06:01,052 - joint_training - INFO - Loaded expert 2
+2025-06-02 14:06:01,053 - joint_training - INFO - Loaded expert 3
+2025-06-02 14:06:01,054 - joint_training - INFO - Loaded expert 4
+2025-06-02 14:06:01,055 - joint_training - INFO - Loaded trained gate
+2025-06-02 14:06:01,845 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 14:06:02,300 - joint_training - INFO - Epoch 1/1: train_loss=2114.426347, val_loss=2270.238525, val_mse=2270.238525, val_mass_balance=1.000000
+2025-06-02 14:06:03,714 - joint_training - INFO - Joint training completed!
+2025-06-02 19:23:34,035 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=10, batch_size=128, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 19:23:34,322 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 19:23:34,324 - joint_training - INFO - Loaded expert 1
+2025-06-02 19:23:34,325 - joint_training - INFO - Loaded expert 2
+2025-06-02 19:23:34,326 - joint_training - INFO - Loaded expert 3
+2025-06-02 19:23:34,327 - joint_training - INFO - Loaded expert 4
+2025-06-02 19:23:34,328 - joint_training - INFO - Loaded trained gate
+2025-06-02 19:23:35,139 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 19:39:31,316 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 19:39:31,609 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 19:39:31,610 - joint_training - INFO - Loaded expert 1
+2025-06-02 19:39:31,611 - joint_training - INFO - Loaded expert 2
+2025-06-02 19:39:31,612 - joint_training - INFO - Loaded expert 3
+2025-06-02 19:39:31,613 - joint_training - INFO - Loaded expert 4
+2025-06-02 19:39:31,614 - joint_training - INFO - Loaded trained gate
+2025-06-02 19:39:32,406 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 19:53:19,438 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=10, batch_size=128, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 19:53:19,728 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 19:53:19,730 - joint_training - INFO - Loaded expert 1
+2025-06-02 19:53:19,731 - joint_training - INFO - Loaded expert 2
+2025-06-02 19:53:19,732 - joint_training - INFO - Loaded expert 3
+2025-06-02 19:53:19,733 - joint_training - INFO - Loaded expert 4
+2025-06-02 19:53:19,734 - joint_training - INFO - Loaded trained gate
+2025-06-02 19:53:20,516 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 19:56:15,967 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=50, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 19:56:16,263 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 19:56:16,264 - joint_training - INFO - Loaded expert 1
+2025-06-02 19:56:16,266 - joint_training - INFO - Loaded expert 2
+2025-06-02 19:56:16,267 - joint_training - INFO - Loaded expert 3
+2025-06-02 19:56:16,268 - joint_training - INFO - Loaded expert 4
+2025-06-02 19:56:16,269 - joint_training - INFO - Loaded trained gate
+2025-06-02 19:56:17,066 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:03:05,424 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:03:05,714 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:03:05,715 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:03:05,717 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:03:05,718 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:03:05,719 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:03:05,720 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:03:06,499 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:03:06,500 - joint_training - INFO - Epoch 0: Using adaptive constraint weights: {'mass_balance': 0.2053542807394279, 'non_negativity': 2.053542807394279, 'h2_balance': 0.2053542807394279, 'h3_upper': 0.2053542807394279, 'h3_lower': 0.2053542807394279, 'pvc_styrene': 1.0267714036971396, 'ps_styrene': 0.4107085614788558, 'ps_aromatics': 0.4107085614788558}
+2025-06-02 20:04:35,960 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=3, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:04:36,255 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:04:36,256 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:04:36,258 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:04:36,259 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:04:36,260 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:04:36,261 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:04:37,153 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:04:37,154 - joint_training - INFO - Epoch 0: Using adaptive constraint weights: {'mass_balance': 0.2053542807394279, 'non_negativity': 2.053542807394279, 'h2_balance': 0.2053542807394279, 'h3_upper': 0.2053542807394279, 'h3_lower': 0.2053542807394279, 'pvc_styrene': 1.0267714036971396, 'ps_styrene': 0.4107085614788558, 'ps_aromatics': 0.4107085614788558}
+2025-06-02 20:06:07,795 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:06:08,095 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:06:08,096 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:06:08,097 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:06:08,098 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:06:08,099 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:06:08,100 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:06:08,881 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:06:08,881 - joint_training - INFO - Epoch 0: Using adaptive constraint weights: {'mass_balance': 0.2053542807394279, 'non_negativity': 2.053542807394279, 'h2_balance': 0.2053542807394279, 'h3_upper': 0.2053542807394279, 'h3_lower': 0.2053542807394279, 'pvc_styrene': 1.0267714036971396, 'ps_styrene': 0.4107085614788558, 'ps_aromatics': 0.4107085614788558}
+2025-06-02 20:06:09,558 - joint_training - INFO - Epoch 1/5: train_loss=1800.910413, val_loss=2108.613696, val_mse=2106.138062, val_mass_balance=7.601820
+2025-06-02 20:06:09,636 - joint_training - INFO - Epoch 1: Using adaptive constraint weights: {'mass_balance': 0.23794069854205344, 'non_negativity': 2.3794069854205344, 'h2_balance': 0.23794069854205344, 'h3_upper': 0.23794069854205344, 'h3_lower': 0.23794069854205344, 'pvc_styrene': 1.1897034927102672, 'ps_styrene': 0.47588139708410687, 'ps_aromatics': 0.47588139708410687}
+2025-06-02 20:06:09,870 - joint_training - INFO - Epoch 2/5: train_loss=1585.876934, val_loss=2019.380273, val_mse=2014.758325, val_mass_balance=23.873749
+2025-06-02 20:06:09,928 - joint_training - INFO - Epoch 2: Using adaptive constraint weights: {'mass_balance': 0.41515313709599616, 'non_negativity': 4.151531370959962, 'h2_balance': 0.41515313709599616, 'h3_upper': 0.41515313709599616, 'h3_lower': 0.41515313709599616, 'pvc_styrene': 2.075765685479981, 'ps_styrene': 0.8303062741919923, 'ps_aromatics': 0.8303062741919923}
+2025-06-02 20:06:10,161 - joint_training - INFO - Epoch 3/5: train_loss=1300.943854, val_loss=1922.750122, val_mse=1915.702246, val_mass_balance=53.285402
+2025-06-02 20:06:10,214 - joint_training - INFO - Epoch 3: Using adaptive constraint weights: {'mass_balance': 0.784846862904004, 'non_negativity': 7.84846862904004, 'h2_balance': 0.784846862904004, 'h3_upper': 0.784846862904004, 'h3_lower': 0.784846862904004, 'pvc_styrene': 3.92423431452002, 'ps_styrene': 1.569693725808008, 'ps_aromatics': 1.569693725808008}
+2025-06-02 20:06:10,449 - joint_training - INFO - Epoch 4/5: train_loss=1121.310171, val_loss=1822.368945, val_mse=1812.669727, val_mass_balance=98.823082
+2025-06-02 20:06:10,511 - joint_training - INFO - Epoch 4: Using adaptive constraint weights: {'mass_balance': 0.9620593014579468, 'non_negativity': 9.620593014579468, 'h2_balance': 0.9620593014579468, 'h3_upper': 0.9620593014579468, 'h3_lower': 0.9620593014579468, 'pvc_styrene': 4.810296507289734, 'ps_styrene': 1.9241186029158936, 'ps_aromatics': 1.9241186029158936}
+2025-06-02 20:06:10,742 - joint_training - INFO - Epoch 5/5: train_loss=982.666767, val_loss=1718.471387, val_mse=1705.860376, val_mass_balance=164.994974
+2025-06-02 20:29:47,730 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:30:47,400 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:31:28,378 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:32:01,805 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:32:46,667 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:36:40,869 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:37:11,939 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:38:08,758 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:38:09,050 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:38:09,051 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:38:09,052 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:38:09,053 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:38:09,054 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:38:09,055 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:38:09,854 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:40:49,856 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=5, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:40:50,150 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:40:50,151 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:40:50,153 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:40:50,154 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:40:50,155 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:40:50,156 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:40:50,973 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:40:51,620 - joint_training - INFO - Epoch 1/5: train_loss=1674.936922, val_loss=2053.834326, val_mse=2053.030127, val_mass_balance=67.980055
+2025-06-02 20:40:51,929 - joint_training - INFO - Epoch 2/5: train_loss=1405.166703, val_loss=1947.168481, val_mse=1945.867969, val_mass_balance=171.098071
+2025-06-02 20:40:52,213 - joint_training - INFO - Epoch 3/5: train_loss=1113.674143, val_loss=1831.852124, val_mse=1829.976294, val_mass_balance=351.458691
+2025-06-02 20:40:52,492 - joint_training - INFO - Epoch 4/5: train_loss=960.509910, val_loss=1728.815063, val_mse=1726.405176, val_mass_balance=576.868774
+2025-06-02 20:40:52,771 - joint_training - INFO - Epoch 5/5: train_loss=886.164605, val_loss=1660.481128, val_mse=1657.700610, val_mass_balance=765.582739
+2025-06-02 20:45:05,527 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 20:45:05,817 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 20:45:05,818 - joint_training - INFO - Loaded expert 1
+2025-06-02 20:45:05,820 - joint_training - INFO - Loaded expert 2
+2025-06-02 20:45:05,821 - joint_training - INFO - Loaded expert 3
+2025-06-02 20:45:05,822 - joint_training - INFO - Loaded expert 4
+2025-06-02 20:45:05,823 - joint_training - INFO - Loaded trained gate
+2025-06-02 20:45:06,642 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 20:45:07,291 - joint_training - INFO - Epoch 1/100: train_loss=1674.936922, val_loss=2053.834326, val_mse=2053.030127, val_mass_balance=67.980055
+2025-06-02 20:45:07,610 - joint_training - INFO - Epoch 2/100: train_loss=1405.166703, val_loss=1947.168481, val_mse=1945.867969, val_mass_balance=171.098071
+2025-06-02 20:45:07,896 - joint_training - INFO - Epoch 3/100: train_loss=1113.674143, val_loss=1831.852124, val_mse=1829.976294, val_mass_balance=351.458691
+2025-06-02 20:45:08,184 - joint_training - INFO - Epoch 4/100: train_loss=960.509910, val_loss=1728.815063, val_mse=1726.405176, val_mass_balance=576.868774
+2025-06-02 20:45:08,472 - joint_training - INFO - Epoch 5/100: train_loss=886.164605, val_loss=1660.481128, val_mse=1657.700610, val_mass_balance=765.582739
+2025-06-02 20:45:08,756 - joint_training - INFO - Epoch 6/100: train_loss=865.979316, val_loss=1640.406250, val_mse=1637.515063, val_mass_balance=827.353650
+2025-06-02 20:45:09,047 - joint_training - INFO - Epoch 7/100: train_loss=856.295147, val_loss=1642.843042, val_mse=1639.967065, val_mass_balance=818.782874
+2025-06-02 20:45:09,336 - joint_training - INFO - Epoch 8/100: train_loss=866.974854, val_loss=1642.766675, val_mse=1639.891211, val_mass_balance=818.622327
+2025-06-02 20:45:09,626 - joint_training - INFO - Epoch 9/100: train_loss=850.682659, val_loss=1667.703662, val_mse=1664.985986, val_mass_balance=732.972876
+2025-06-02 20:45:09,936 - joint_training - INFO - Epoch 10/100: train_loss=834.780322, val_loss=1755.644995, val_mse=1753.527319, val_mass_balance=465.329956
+2025-06-02 20:45:10,238 - joint_training - INFO - Epoch 11/100: train_loss=820.402620, val_loss=1624.889868, val_mse=1622.100317, val_mass_balance=797.695996
+2025-06-02 20:45:10,537 - joint_training - INFO - Epoch 12/100: train_loss=798.635524, val_loss=1671.981885, val_mse=1669.528198, val_mass_balance=649.863367
+2025-06-02 20:45:10,816 - joint_training - INFO - Epoch 13/100: train_loss=767.050222, val_loss=1559.670312, val_mse=1556.552637, val_mass_balance=1000.213757
+2025-06-02 20:45:11,103 - joint_training - INFO - Epoch 14/100: train_loss=813.496071, val_loss=1649.978418, val_mse=1647.417212, val_mass_balance=712.811707
+2025-06-02 20:45:11,391 - joint_training - INFO - Epoch 15/100: train_loss=757.837131, val_loss=1583.131665, val_mse=1580.176294, val_mass_balance=909.385791
+2025-06-02 20:45:11,669 - joint_training - INFO - Epoch 16/100: train_loss=739.938425, val_loss=1601.139185, val_mse=1598.363818, val_mass_balance=845.547681
+2025-06-02 20:45:11,714 - joint_training - INFO - Early stopping at epoch 16
+2025-06-02 20:45:12,987 - joint_training - INFO - Joint training completed!
+2025-06-02 21:00:18,782 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-02 21:00:19,080 - joint_training - INFO - Loaded pretrained encoder
+2025-06-02 21:00:19,081 - joint_training - INFO - Loaded expert 1
+2025-06-02 21:00:19,082 - joint_training - INFO - Loaded expert 2
+2025-06-02 21:00:19,083 - joint_training - INFO - Loaded expert 3
+2025-06-02 21:00:19,084 - joint_training - INFO - Loaded expert 4
+2025-06-02 21:00:19,085 - joint_training - INFO - Loaded trained gate
+2025-06-02 21:00:19,910 - joint_training - INFO - Model has 3516048 parameters
+2025-06-02 21:00:20,558 - joint_training - INFO - Epoch 1/100: train_loss=1674.936922, val_loss=2053.834326, val_mse=2053.030127, val_mass_balance=67.980055
+2025-06-02 21:00:20,860 - joint_training - INFO - Epoch 2/100: train_loss=1405.166703, val_loss=1947.168481, val_mse=1945.867969, val_mass_balance=171.098071
+2025-06-02 21:00:21,145 - joint_training - INFO - Epoch 3/100: train_loss=1113.674143, val_loss=1831.852124, val_mse=1829.976294, val_mass_balance=351.458691
+2025-06-02 21:00:21,424 - joint_training - INFO - Epoch 4/100: train_loss=960.509910, val_loss=1728.815063, val_mse=1726.405176, val_mass_balance=576.868774
+2025-06-02 21:00:21,717 - joint_training - INFO - Epoch 5/100: train_loss=886.164605, val_loss=1660.481128, val_mse=1657.700610, val_mass_balance=765.582739
+2025-06-02 21:00:22,005 - joint_training - INFO - Epoch 6/100: train_loss=865.979316, val_loss=1640.406250, val_mse=1637.515063, val_mass_balance=827.353650
+2025-06-02 21:00:22,298 - joint_training - INFO - Epoch 7/100: train_loss=856.295147, val_loss=1642.843042, val_mse=1639.967065, val_mass_balance=818.782874
+2025-06-02 21:00:22,588 - joint_training - INFO - Epoch 8/100: train_loss=866.974854, val_loss=1642.766675, val_mse=1639.891211, val_mass_balance=818.622327
+2025-06-02 21:00:22,879 - joint_training - INFO - Epoch 9/100: train_loss=850.682659, val_loss=1667.703662, val_mse=1664.985986, val_mass_balance=732.972876
+2025-06-02 21:00:23,156 - joint_training - INFO - Epoch 10/100: train_loss=834.780322, val_loss=1755.644995, val_mse=1753.527319, val_mass_balance=465.329956
+2025-06-02 21:00:23,444 - joint_training - INFO - Epoch 11/100: train_loss=820.402620, val_loss=1624.889868, val_mse=1622.100317, val_mass_balance=797.695996
+2025-06-02 21:00:23,732 - joint_training - INFO - Epoch 12/100: train_loss=798.635524, val_loss=1671.981885, val_mse=1669.528198, val_mass_balance=649.863367
+2025-06-02 21:00:24,019 - joint_training - INFO - Epoch 13/100: train_loss=767.050222, val_loss=1559.670312, val_mse=1556.552637, val_mass_balance=1000.213757
+2025-06-02 21:00:24,305 - joint_training - INFO - Epoch 14/100: train_loss=813.496071, val_loss=1649.978418, val_mse=1647.417212, val_mass_balance=712.811707
+2025-06-02 21:00:24,584 - joint_training - INFO - Epoch 15/100: train_loss=757.837131, val_loss=1583.131665, val_mse=1580.176294, val_mass_balance=909.385791
+2025-06-02 21:00:24,869 - joint_training - INFO - Epoch 16/100: train_loss=739.938425, val_loss=1601.139185, val_mse=1598.363818, val_mass_balance=845.547681
+2025-06-02 21:00:24,927 - joint_training - INFO - Early stopping at epoch 16
+2025-06-02 21:00:26,202 - joint_training - INFO - Joint training completed!
