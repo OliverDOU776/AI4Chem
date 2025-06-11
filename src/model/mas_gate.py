@@ -23,7 +23,7 @@ class MASGate(nn.Module):
         input_dim: int = 7,
         n_experts: int = 4,
         top_k: int = 1,
-        temperature: float = 1.0,
+        temperature: float = 2.0,  # Increased from 1.0 to make routing softer
         hidden_dim: int = 128
     ):
         """

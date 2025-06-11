@@ -238,16 +238,16 @@ class ChemMoE(nn.Module):
                 ps_col_idx = 2
                 ps_mask = self.last_x[:, ps_col_idx] > 0
         
-        # Use hierarchical constraint loss with adaptive weights
+        # Use hierarchical constraint loss with adaptive weights (drastically reduced to fix high losses)
         base_weights = {
-            'mass_balance': 1.0,
-            'non_negativity': 10.0,
-            'h2_balance': 1.0,
-            'h3_upper': 1.0,
-            'h3_lower': 1.0,
-            'pvc_styrene': 5.0,
-            'ps_styrene': 2.0,
-            'ps_aromatics': 2.0
+            'mass_balance': 0.01,    # Reduced 10x more: 0.1 → 0.01
+            'non_negativity': 0.01,  # Reduced 10x more: 0.1 → 0.01  
+            'h2_balance': 0.005,     # Reduced 10x more: 0.05 → 0.005
+            'h3_upper': 0.005,       # Reduced 10x more: 0.05 → 0.005
+            'h3_lower': 0.005,       # Reduced 10x more: 0.05 → 0.005
+            'pvc_styrene': 0.01,     # Reduced 10x more: 0.1 → 0.01
+            'ps_styrene': 0.005,     # Reduced 10x more: 0.05 → 0.005
+            'ps_aromatics': 0.005    # Reduced 10x more: 0.05 → 0.005
         }
         
         # Scale weights based on constraint importance * lambda_constraints

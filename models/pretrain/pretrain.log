@@ -1,170 +1,85 @@
-2025-06-02 13:21:12,269 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:29:15,962 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:29:17,313 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:30:28,205 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:30:29,189 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:30:29,704 - pretrain - INFO - Epoch 1/10: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:30:29,774 - pretrain - INFO - Epoch 2/10: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:30:29,840 - pretrain - INFO - Epoch 3/10: train_loss=49373.999647, val_loss=72040.127734
-2025-06-02 13:30:29,911 - pretrain - INFO - Epoch 4/10: train_loss=47472.285265, val_loss=61994.978906
-2025-06-02 13:30:29,975 - pretrain - INFO - Epoch 5/10: train_loss=41078.587294, val_loss=56259.505469
-2025-06-02 13:30:30,041 - pretrain - INFO - Epoch 6/10: train_loss=40410.066732, val_loss=37856.125024
-2025-06-02 13:30:30,106 - pretrain - INFO - Epoch 7/10: train_loss=42332.369168, val_loss=20320.372559
-2025-06-02 13:30:30,171 - pretrain - INFO - Epoch 8/10: train_loss=42452.139323, val_loss=45948.233203
-2025-06-02 13:30:30,234 - pretrain - INFO - Epoch 9/10: train_loss=39921.906250, val_loss=45230.803125
-2025-06-02 13:30:30,298 - pretrain - INFO - Epoch 10/10: train_loss=37544.983209, val_loss=34278.466797
-2025-06-02 13:30:30,313 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:32:52,720 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:32:53,713 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:32:54,140 - pretrain - INFO - Epoch 1/10: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:32:54,205 - pretrain - INFO - Epoch 2/10: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:32:54,270 - pretrain - INFO - Epoch 3/10: train_loss=49373.999647, val_loss=72040.127734
-2025-06-02 13:32:54,335 - pretrain - INFO - Epoch 4/10: train_loss=47472.285265, val_loss=61994.978906
-2025-06-02 13:32:54,399 - pretrain - INFO - Epoch 5/10: train_loss=41078.587294, val_loss=56259.505469
-2025-06-02 13:32:54,466 - pretrain - INFO - Epoch 6/10: train_loss=40410.066732, val_loss=37856.125024
-2025-06-02 13:32:54,531 - pretrain - INFO - Epoch 7/10: train_loss=42332.369168, val_loss=20320.372559
-2025-06-02 13:32:54,599 - pretrain - INFO - Epoch 8/10: train_loss=42452.139323, val_loss=45948.233203
-2025-06-02 13:32:54,665 - pretrain - INFO - Epoch 9/10: train_loss=39921.906250, val_loss=45230.803125
-2025-06-02 13:32:54,731 - pretrain - INFO - Epoch 10/10: train_loss=37544.983209, val_loss=34278.466797
-2025-06-02 13:32:54,748 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:33:20,666 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:33:21,600 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:33:22,016 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:33:22,086 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:33:22,111 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:35:21,587 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:35:22,585 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:35:22,999 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:35:23,071 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:35:23,089 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:36:16,216 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:36:17,214 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:36:17,623 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:36:17,690 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:36:17,707 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:37:44,481 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:37:45,930 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:37:46,612 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:37:46,692 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:37:46,721 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:38:34,946 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:38:36,331 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:38:36,956 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:38:37,044 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:38:37,069 - pretrain - INFO - Pretraining completed!
-2025-06-02 13:41:18,302 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=32, lr=0.001, hidden_dim=256, n_layers=8, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 13:41:19,503 - pretrain - INFO - Model has 534279 parameters
-2025-06-02 13:41:19,950 - pretrain - INFO - Epoch 1/2: train_loss=47096.947917, val_loss=43958.514062
-2025-06-02 13:41:20,016 - pretrain - INFO - Epoch 2/2: train_loss=47341.466417, val_loss=31503.375586
-2025-06-02 13:41:20,032 - pretrain - INFO - Pretraining completed!
-2025-06-02 14:01:14,116 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 14:01:15,360 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 14:01:15,904 - pretrain - INFO - Epoch 1/2: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 14:01:15,975 - pretrain - INFO - Epoch 2/2: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 14:01:16,025 - pretrain - INFO - Pretraining completed!
-2025-06-02 14:04:24,001 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=5, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 14:04:24,999 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 14:04:25,394 - pretrain - INFO - Epoch 1/5: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 14:04:25,469 - pretrain - INFO - Epoch 2/5: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 14:04:25,552 - pretrain - INFO - Epoch 3/5: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 14:04:25,639 - pretrain - INFO - Epoch 4/5: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 14:04:25,724 - pretrain - INFO - Epoch 5/5: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 14:04:25,790 - pretrain - INFO - Pretraining completed!
-2025-06-02 19:23:22,395 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=5, batch_size=128, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 19:23:23,429 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 19:23:23,834 - pretrain - INFO - Epoch 1/5: train_loss=47912.272266, val_loss=92271.734375
-2025-06-02 19:23:23,897 - pretrain - INFO - Epoch 2/5: train_loss=50969.535937, val_loss=25618.211243
-2025-06-02 19:23:23,954 - pretrain - INFO - Epoch 3/5: train_loss=42570.210938, val_loss=89933.320312
-2025-06-02 19:23:24,012 - pretrain - INFO - Epoch 4/5: train_loss=54602.367969, val_loss=56018.746094
-2025-06-02 19:23:24,068 - pretrain - INFO - Epoch 5/5: train_loss=48919.070312, val_loss=34805.859375
-2025-06-02 19:23:24,132 - pretrain - INFO - Pretraining completed!
-2025-06-02 19:39:20,404 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 19:39:21,415 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 19:39:21,823 - pretrain - INFO - Epoch 1/3: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 19:39:21,894 - pretrain - INFO - Epoch 2/3: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 19:39:21,962 - pretrain - INFO - Epoch 3/3: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 19:39:22,013 - pretrain - INFO - Pretraining completed!
-2025-06-02 19:53:08,207 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=5, batch_size=128, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 19:53:09,196 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 19:53:09,577 - pretrain - INFO - Epoch 1/5: train_loss=47912.272266, val_loss=92271.734375
-2025-06-02 19:53:09,635 - pretrain - INFO - Epoch 2/5: train_loss=50969.535937, val_loss=25618.211243
-2025-06-02 19:53:09,689 - pretrain - INFO - Epoch 3/5: train_loss=42570.210938, val_loss=89933.320312
-2025-06-02 19:53:09,744 - pretrain - INFO - Epoch 4/5: train_loss=54602.367969, val_loss=56018.746094
-2025-06-02 19:53:09,801 - pretrain - INFO - Epoch 5/5: train_loss=48919.070312, val_loss=34805.859375
-2025-06-02 19:53:09,851 - pretrain - INFO - Pretraining completed!
-2025-06-02 19:56:02,993 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=20, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 19:56:04,079 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 19:56:04,471 - pretrain - INFO - Epoch 1/20: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 19:56:04,544 - pretrain - INFO - Epoch 2/20: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 19:56:04,627 - pretrain - INFO - Epoch 3/20: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 19:56:04,711 - pretrain - INFO - Epoch 4/20: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 19:56:04,796 - pretrain - INFO - Epoch 5/20: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 19:56:04,876 - pretrain - INFO - Epoch 6/20: train_loss=35817.891493, val_loss=71523.234375
-2025-06-02 19:56:04,962 - pretrain - INFO - Epoch 7/20: train_loss=39795.405382, val_loss=33642.652995
-2025-06-02 19:56:05,052 - pretrain - INFO - Epoch 8/20: train_loss=48315.133030, val_loss=55192.895833
-2025-06-02 19:56:05,096 - pretrain - INFO - Early stopping at epoch 8
-2025-06-02 19:56:05,108 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:02:54,583 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:02:55,568 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:02:55,967 - pretrain - INFO - Epoch 1/3: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:02:56,037 - pretrain - INFO - Epoch 2/3: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:02:56,118 - pretrain - INFO - Epoch 3/3: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 20:02:56,185 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:04:25,512 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:04:26,491 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:04:26,876 - pretrain - INFO - Epoch 1/2: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:04:26,945 - pretrain - INFO - Epoch 2/2: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:04:26,996 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:05:57,244 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=2, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:05:58,246 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:05:58,637 - pretrain - INFO - Epoch 1/2: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:05:58,714 - pretrain - INFO - Epoch 2/2: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:05:58,782 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:28:38,566 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:28:39,661 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:28:40,051 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:28:40,122 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:28:40,196 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 20:28:40,270 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 20:28:40,342 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 20:28:40,410 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
-2025-06-02 20:28:40,477 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
-2025-06-02 20:28:40,544 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
-2025-06-02 20:28:40,580 - pretrain - INFO - Early stopping at epoch 8
-2025-06-02 20:28:40,595 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:36:59,100 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:37:00,070 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:37:00,464 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:37:00,540 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:37:00,610 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 20:37:00,679 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 20:37:00,748 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 20:37:00,818 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
-2025-06-02 20:37:00,887 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
-2025-06-02 20:37:00,956 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
-2025-06-02 20:37:00,993 - pretrain - INFO - Early stopping at epoch 8
-2025-06-02 20:37:01,007 - pretrain - INFO - Pretraining completed!
-2025-06-02 20:44:52,632 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 20:44:53,836 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 20:44:54,227 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 20:44:54,296 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 20:44:54,362 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 20:44:54,428 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 20:44:54,493 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 20:44:54,560 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
-2025-06-02 20:44:54,625 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
-2025-06-02 20:44:54,691 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
-2025-06-02 20:44:54,725 - pretrain - INFO - Early stopping at epoch 8
-2025-06-02 20:44:54,740 - pretrain - INFO - Pretraining completed!
-2025-06-02 21:00:06,043 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
-2025-06-02 21:00:07,011 - pretrain - INFO - Model has 2644487 parameters
-2025-06-02 21:00:07,397 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
-2025-06-02 21:00:07,465 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
-2025-06-02 21:00:07,530 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
-2025-06-02 21:00:07,597 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
-2025-06-02 21:00:07,664 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
-2025-06-02 21:00:07,733 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
-2025-06-02 21:00:07,799 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
-2025-06-02 21:00:07,869 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
-2025-06-02 21:00:07,909 - pretrain - INFO - Early stopping at epoch 8
-2025-06-02 21:00:07,923 - pretrain - INFO - Pretraining completed!
+2025-06-02 21:43:37,149 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-02 21:43:38,075 - pretrain - INFO - Model has 2644487 parameters
+2025-06-02 21:43:38,492 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
+2025-06-02 21:43:38,562 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
+2025-06-02 21:43:38,629 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
+2025-06-02 21:43:38,695 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
+2025-06-02 21:43:38,760 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
+2025-06-02 21:43:38,825 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
+2025-06-02 21:43:38,889 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
+2025-06-02 21:43:38,953 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
+2025-06-02 21:43:38,987 - pretrain - INFO - Early stopping at epoch 8
+2025-06-02 21:43:38,999 - pretrain - INFO - Pretraining completed!
+2025-06-02 21:44:45,126 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-02 21:44:46,019 - pretrain - INFO - Model has 2644487 parameters
+2025-06-02 21:44:46,415 - pretrain - INFO - Epoch 1/10: train_loss=46764.585720, val_loss=75457.742188
+2025-06-02 21:44:46,492 - pretrain - INFO - Epoch 2/10: train_loss=33256.626302, val_loss=50085.940104
+2025-06-02 21:44:46,562 - pretrain - INFO - Epoch 3/10: train_loss=46275.053168, val_loss=31763.492513
+2025-06-02 21:44:46,632 - pretrain - INFO - Epoch 4/10: train_loss=48558.285590, val_loss=62263.218750
+2025-06-02 21:44:46,699 - pretrain - INFO - Epoch 5/10: train_loss=42411.583984, val_loss=32598.182292
+2025-06-02 21:44:46,771 - pretrain - INFO - Epoch 6/10: train_loss=35817.891493, val_loss=71523.234375
+2025-06-02 21:44:46,848 - pretrain - INFO - Epoch 7/10: train_loss=39795.405382, val_loss=33642.652995
+2025-06-02 21:44:46,917 - pretrain - INFO - Epoch 8/10: train_loss=48315.133030, val_loss=55192.895833
+2025-06-02 21:44:46,953 - pretrain - INFO - Early stopping at epoch 8
+2025-06-02 21:44:46,967 - pretrain - INFO - Pretraining completed!
+2025-06-02 21:57:16,055 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-02 21:57:17,046 - pretrain - INFO - Model has 2644487 parameters
+2025-06-02 21:57:17,440 - pretrain - INFO - Epoch 1/10: train_loss=1.030660, val_loss=0.750251
+2025-06-02 21:57:17,524 - pretrain - INFO - Epoch 2/10: train_loss=0.997703, val_loss=0.856285
+2025-06-02 21:57:17,593 - pretrain - INFO - Epoch 3/10: train_loss=0.778146, val_loss=0.966593
+2025-06-02 21:57:17,663 - pretrain - INFO - Epoch 4/10: train_loss=0.822439, val_loss=1.334047
+2025-06-02 21:57:17,733 - pretrain - INFO - Epoch 5/10: train_loss=1.248030, val_loss=0.732498
+2025-06-02 21:57:17,803 - pretrain - INFO - Epoch 6/10: train_loss=1.270063, val_loss=0.791637
+2025-06-02 21:57:17,872 - pretrain - INFO - Epoch 7/10: train_loss=1.234187, val_loss=0.495838
+2025-06-02 21:57:17,940 - pretrain - INFO - Epoch 8/10: train_loss=0.674719, val_loss=0.731472
+2025-06-02 21:57:18,009 - pretrain - INFO - Epoch 9/10: train_loss=0.563521, val_loss=0.498987
+2025-06-02 21:57:18,074 - pretrain - INFO - Epoch 10/10: train_loss=0.619039, val_loss=0.612922
+2025-06-02 21:57:18,121 - pretrain - INFO - Pretraining completed!
+2025-06-08 19:45:33,278 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=20, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-08 19:45:40,317 - pretrain - INFO - Model has 2644487 parameters
+2025-06-08 19:45:40,784 - pretrain - INFO - Epoch 1/20: train_loss=1.030660, val_loss=0.750251
+2025-06-08 19:45:40,854 - pretrain - INFO - Epoch 2/20: train_loss=0.997703, val_loss=0.856285
+2025-06-08 19:45:40,921 - pretrain - INFO - Epoch 3/20: train_loss=0.778146, val_loss=0.966593
+2025-06-08 19:45:40,989 - pretrain - INFO - Epoch 4/20: train_loss=0.822439, val_loss=1.334047
+2025-06-08 19:45:41,056 - pretrain - INFO - Epoch 5/20: train_loss=1.248030, val_loss=0.732498
+2025-06-08 19:45:41,122 - pretrain - INFO - Epoch 6/20: train_loss=1.270063, val_loss=0.791637
+2025-06-08 19:45:41,189 - pretrain - INFO - Epoch 7/20: train_loss=1.234187, val_loss=0.495838
+2025-06-08 19:45:41,255 - pretrain - INFO - Epoch 8/20: train_loss=0.674719, val_loss=0.731472
+2025-06-08 19:45:41,320 - pretrain - INFO - Epoch 9/20: train_loss=0.563521, val_loss=0.498987
+2025-06-08 19:45:41,386 - pretrain - INFO - Epoch 10/20: train_loss=0.619039, val_loss=0.612922
+2025-06-08 19:45:41,452 - pretrain - INFO - Epoch 11/20: train_loss=0.690398, val_loss=0.478428
+2025-06-08 19:45:41,516 - pretrain - INFO - Epoch 12/20: train_loss=0.978315, val_loss=0.476962
+2025-06-08 19:45:41,580 - pretrain - INFO - Epoch 13/20: train_loss=0.632346, val_loss=0.662709
+2025-06-08 19:45:41,645 - pretrain - INFO - Epoch 14/20: train_loss=0.959652, val_loss=0.354775
+2025-06-08 19:45:41,709 - pretrain - INFO - Epoch 15/20: train_loss=1.055373, val_loss=0.508770
+2025-06-08 19:45:41,773 - pretrain - INFO - Epoch 16/20: train_loss=0.554146, val_loss=0.527555
+2025-06-08 19:45:41,837 - pretrain - INFO - Epoch 17/20: train_loss=0.511412, val_loss=0.489526
+2025-06-08 19:45:41,902 - pretrain - INFO - Epoch 18/20: train_loss=1.174813, val_loss=0.580782
+2025-06-08 19:45:41,965 - pretrain - INFO - Epoch 19/20: train_loss=1.042000, val_loss=0.679512
+2025-06-08 19:45:41,999 - pretrain - INFO - Early stopping at epoch 19
+2025-06-08 19:45:42,011 - pretrain - INFO - Pretraining completed!
+2025-06-08 19:46:41,030 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=10, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-08 19:46:41,990 - pretrain - INFO - Model has 2644487 parameters
+2025-06-08 19:46:42,374 - pretrain - INFO - Epoch 1/10: train_loss=1.030660, val_loss=0.750251
+2025-06-08 19:46:42,444 - pretrain - INFO - Epoch 2/10: train_loss=0.997703, val_loss=0.856285
+2025-06-08 19:46:42,512 - pretrain - INFO - Epoch 3/10: train_loss=0.778146, val_loss=0.966593
+2025-06-08 19:46:42,580 - pretrain - INFO - Epoch 4/10: train_loss=0.822439, val_loss=1.334047
+2025-06-08 19:46:42,652 - pretrain - INFO - Epoch 5/10: train_loss=1.248030, val_loss=0.732498
+2025-06-08 19:46:42,724 - pretrain - INFO - Epoch 6/10: train_loss=1.270063, val_loss=0.791637
+2025-06-08 19:46:42,796 - pretrain - INFO - Epoch 7/10: train_loss=1.234187, val_loss=0.495838
+2025-06-08 19:46:42,867 - pretrain - INFO - Epoch 8/10: train_loss=0.674719, val_loss=0.731472
+2025-06-08 19:46:42,938 - pretrain - INFO - Epoch 9/10: train_loss=0.563521, val_loss=0.498987
+2025-06-08 19:46:43,007 - pretrain - INFO - Epoch 10/10: train_loss=0.619039, val_loss=0.612922
+2025-06-08 19:46:43,060 - pretrain - INFO - Pretraining completed!
+2025-06-08 20:28:01,517 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-08 20:28:02,479 - pretrain - INFO - Model has 2644487 parameters
+2025-06-08 20:28:02,864 - pretrain - INFO - Epoch 1/3: train_loss=1.030660, val_loss=0.750251
+2025-06-08 20:28:02,940 - pretrain - INFO - Epoch 2/3: train_loss=0.997703, val_loss=0.856285
+2025-06-08 20:28:03,010 - pretrain - INFO - Epoch 3/3: train_loss=0.778146, val_loss=0.966593
+2025-06-08 20:28:03,061 - pretrain - INFO - Pretraining completed!
+2025-06-08 20:29:59,645 - pretrain - INFO - Starting pretraining with args: Namespace(data_path='data/raw/all.xlsx', output_dir='models/pretrain', epochs=3, batch_size=64, lr=0.0005, weight_decay=1e-05, hidden_dim=512, n_layers=10, mask_prob=0.15, val_split=0.2, seed=42)
+2025-06-08 20:30:00,608 - pretrain - INFO - Model has 2644487 parameters
+2025-06-08 20:30:01,000 - pretrain - INFO - Epoch 1/3: train_loss=1.030660, val_loss=0.750251
+2025-06-08 20:30:01,072 - pretrain - INFO - Epoch 2/3: train_loss=0.997703, val_loss=0.856285
+2025-06-08 20:30:01,142 - pretrain - INFO - Epoch 3/3: train_loss=0.778146, val_loss=0.966593
+2025-06-08 20:30:01,191 - pretrain - INFO - Pretraining completed!

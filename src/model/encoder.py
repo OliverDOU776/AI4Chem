@@ -19,7 +19,7 @@ class SharedEncoder(nn.Module):
         in_dim: int = 7, 
         hidden_dim: int = 256, 
         n_layers: int = 8, 
-        dropout_p: float = 0.1
+        dropout_p: float = 0.3  # Increased from 0.1 to reduce overfitting
     ):
         """
         Initialize shared encoder.

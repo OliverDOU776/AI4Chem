@@ -2,21 +2,26 @@
 Stage 2: Train MAS-Gate with frozen encoder and experts.
 """
 
+import sys
+from pathlib import Path
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, ConcatDataset
 import pandas as pd
 import numpy as np
-from pathlib import Path
 import argparse
 
-from model.encoder import MaskedSharedEncoder
-from model.expert import ExpertHead
-from model.mas_gate import MASGate
-from model.projection import ProjectionLayer
-from data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
-from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
+from src.model.encoder import MaskedSharedEncoder
+from src.model.expert import ExpertHead
+from src.model.mas_gate import MASGate
+from src.model.projection import ProjectionLayer
+from src.data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
 
 class GateTrainingModel(nn.Module):
@@ -82,14 +87,19 @@ def train_epoch(
     dataloader: DataLoader,
     optimizer: optim.Optimizer,
     device: torch.device,
-    lambda_entropy: float = 0.01
+    lambda_entropy: float = 0.01,
+    lambda_balance: float = 0.1
 ) -> dict:
     """Train for one epoch."""
     model.train()
     total_loss = 0.0
     total_mse = 0.0
     total_entropy = 0.0
+    total_balance = 0.0
     n_batches = 0
+    
+    # Track expert usage for load balancing
+    expert_usage = torch.zeros(model.gate.n_experts, device=device)
     
     for batch in dataloader:
         x = batch["x"].to(device)
@@ -109,8 +119,12 @@ def train_epoch(
         # Entropy loss to encourage exploration
         entropy_loss = model.gate.compute_entropy_loss(alpha_soft)
         
+        # Load balancing loss to encourage equal expert usage
+        expert_usage += alpha_soft.mean(dim=0)
+        balance_loss = torch.var(alpha_soft.mean(dim=0)) * model.gate.n_experts
+        
         # Total loss
-        loss = mse_loss + lambda_entropy * entropy_loss
+        loss = mse_loss + lambda_entropy * entropy_loss + lambda_balance * balance_loss
         
         # Backward pass
         optimizer.zero_grad()
@@ -120,12 +134,15 @@ def train_epoch(
         total_loss += loss.item()
         total_mse += mse_loss.item()
         total_entropy += entropy_loss.item()
+        total_balance += balance_loss.item()
         n_batches += 1
     
     return {
         "loss": total_loss / n_batches,
         "mse": total_mse / n_batches,
-        "entropy": total_entropy / n_batches
+        "entropy": total_entropy / n_batches,
+        "balance": total_balance / n_batches,
+        "expert_usage": (expert_usage / n_batches).cpu().numpy().tolist()
     }
 
 
@@ -133,14 +150,18 @@ def validate_epoch(
     model: nn.Module,
     dataloader: DataLoader,
     device: torch.device,
-    lambda_entropy: float = 0.01
+    lambda_entropy: float = 0.01,
+    lambda_balance: float = 0.1
 ) -> dict:
     """Validate for one epoch."""
     model.eval()
     total_loss = 0.0
     total_mse = 0.0
     total_entropy = 0.0
+    total_balance = 0.0
     n_batches = 0
+    
+    expert_usage = torch.zeros(model.gate.n_experts, device=device)
     
     with torch.no_grad():
         for batch in dataloader:
@@ -161,18 +182,25 @@ def validate_epoch(
             # Entropy loss
             entropy_loss = model.gate.compute_entropy_loss(alpha_soft)
             
+            # Load balancing loss
+            expert_usage += alpha_soft.mean(dim=0)
+            balance_loss = torch.var(alpha_soft.mean(dim=0)) * model.gate.n_experts
+            
             # Total loss
-            loss = mse_loss + lambda_entropy * entropy_loss
+            loss = mse_loss + lambda_entropy * entropy_loss + lambda_balance * balance_loss
             
             total_loss += loss.item()
             total_mse += mse_loss.item()
             total_entropy += entropy_loss.item()
+            total_balance += balance_loss.item()
             n_batches += 1
     
     return {
         "loss": total_loss / n_batches,
         "mse": total_mse / n_batches,
-        "entropy": total_entropy / n_batches
+        "entropy": total_entropy / n_batches,
+        "balance": total_balance / n_batches,
+        "expert_usage": (expert_usage / n_batches).cpu().numpy().tolist()
     }
 
 
@@ -331,24 +359,28 @@ def main():
     # Training loop
     best_val_loss = float('inf')
     for epoch in range(args.epochs):
-        train_metrics = train_epoch(model, train_loader, optimizer, device, args.lambda_entropy)
-        val_metrics = validate_epoch(model, val_loader, device, args.lambda_entropy)
+        train_metrics = train_epoch(model, train_loader, optimizer, device, args.lambda_entropy, 0.1)
+        val_metrics = validate_epoch(model, val_loader, device, args.lambda_entropy, 0.1)
         
         metrics.update(
             epoch=epoch,
             train_loss=train_metrics["loss"],
             train_mse=train_metrics["mse"],
             train_entropy=train_metrics["entropy"],
+            train_balance=train_metrics["balance"],
             val_loss=val_metrics["loss"],
             val_mse=val_metrics["mse"],
-            val_entropy=val_metrics["entropy"]
+            val_entropy=val_metrics["entropy"],
+            val_balance=val_metrics["balance"]
         )
         
         logger.info(
             f"Epoch {epoch+1}/{args.epochs}: "
             f"train_loss={train_metrics['loss']:.6f}, "
             f"val_loss={val_metrics['loss']:.6f}, "
-            f"val_mse={val_metrics['mse']:.6f}"
+            f"val_mse={val_metrics['mse']:.6f}, "
+            f"train_balance={train_metrics['balance']:.6f}, "
+            f"expert_usage={train_metrics['expert_usage']}"
         )
         
         # Save best model

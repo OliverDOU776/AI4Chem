@@ -2,21 +2,26 @@
 Stage 1: Train individual experts on sub-datasets.
 """
 
+import sys
+from pathlib import Path
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 import pandas as pd
 import numpy as np
-from pathlib import Path
 import argparse
 
-from model.encoder import MaskedSharedEncoder
-from model.expert import ExpertHead
-from model.projection import ProjectionLayer
-from data_io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices
-from rules.hard import mass_balance_loss, constraint_violation_loss
-from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
+from src.model.encoder import MaskedSharedEncoder
+from src.model.expert import ExpertHead
+from src.model.projection import ProjectionLayer
+from src.data_io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from src.rules.hard import mass_balance_loss, constraint_violation_loss
+from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
 
 class ExpertModel(nn.Module):
@@ -58,7 +63,7 @@ def train_epoch(
     dataloader: DataLoader,
     optimizer: optim.Optimizer,
     device: torch.device,
-    lambda_h: float = 100.0
+    lambda_h: float = 0.01  # Further reduced for training stability
 ) -> dict:
     """Train for one epoch."""
     model.train()
@@ -78,8 +83,9 @@ def train_epoch(
         # MSE loss
         mse_loss = mse_no_nan(y_pred, y)
         
-        # Simple mass balance loss (sum should be <= 1)
-        mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.0).mean()
+        # Simple mass balance loss (sum should be <= 1, but allow for realistic ranges)
+        # Normalized outputs typically sum to ~0.96, so only penalize if sum > 1.05
+        mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.05).mean()
         
         # Total loss
         loss = mse_loss + lambda_h * mass_balance_penalty
@@ -105,7 +111,7 @@ def validate_epoch(
     model: nn.Module,
     dataloader: DataLoader,
     device: torch.device,
-    lambda_h: float = 100.0
+    lambda_h: float = 0.01  # Further reduced for training stability
 ) -> dict:
     """Validate for one epoch."""
     model.eval()
@@ -126,8 +132,9 @@ def validate_epoch(
             # MSE loss
             mse_loss = mse_no_nan(y_pred, y)
             
-            # Simple mass balance loss (sum should be <= 1)
-            mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.0).mean()
+            # Simple mass balance loss (sum should be <= 1, but allow for realistic ranges)
+            # Normalized outputs typically sum to ~0.96, so only penalize if sum > 1.05
+            mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.05).mean()
             
             # Total loss
             loss = mse_loss + lambda_h * mass_balance_penalty
@@ -277,7 +284,7 @@ def main():
     parser.add_argument("--weight_decay", type=float, default=1e-5, help="Weight decay for optimizer")
     parser.add_argument("--hidden_dim", type=int, default=512, help="Hidden dimension")
     parser.add_argument("--n_layers", type=int, default=10, help="Number of encoder layers")
-    parser.add_argument("--lambda_h", type=float, default=100.0, help="Constraint loss weight")
+    parser.add_argument("--lambda_h", type=float, default=0.01, help="Constraint loss weight")
     parser.add_argument("--val_split", type=float, default=0.2, help="Validation split")
     parser.add_argument("--patience", type=int, default=10, help="Early stopping patience")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")

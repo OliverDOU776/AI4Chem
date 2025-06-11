@@ -2,25 +2,30 @@
 Stage 3: Joint fine-tuning of the complete PC-MG-MoE model.
 """
 
+import sys
+from pathlib import Path
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, ConcatDataset
 import pandas as pd
 import numpy as np
-from pathlib import Path
 import argparse
 import matplotlib.pyplot as plt
 
-from model.chem_moe import ChemMoE
-from model.encoder import MaskedSharedEncoder
-from model.expert import ExpertHead
-from model.mas_gate import MASGate
-from model.projection import ProjectionLayer
-from data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
-from rules.hard import mass_balance_loss
-from rules.soft import soft_penalty
-from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
+from src.model.chem_moe import ChemMoE
+from src.model.encoder import MaskedSharedEncoder
+from src.model.expert import ExpertHead
+from src.model.mas_gate import MASGate
+from src.model.projection import ProjectionLayer
+from src.data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from src.rules.hard import mass_balance_loss
+from src.rules.soft import soft_penalty
+from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
 
 def create_combined_dataset(datasets: dict, val_split: float = 0.2):

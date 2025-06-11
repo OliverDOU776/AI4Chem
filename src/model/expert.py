@@ -34,11 +34,22 @@ class ExpertHead(nn.Module):
             nn.ReLU(),
             nn.Linear(hidden_dim, hidden_dim),
             nn.ReLU(),
-            nn.Linear(hidden_dim, out_dim)
+            nn.Linear(hidden_dim, out_dim),
+            nn.Sigmoid()  # Constrain outputs to [0,1] range
         )
         
         # Initialize weights
         self.apply(self._init_weights)
+        
+        # Better initialization for final layer bias to match target distribution
+        # Most outputs are dominated by the first column (Liquid yield)
+        with torch.no_grad():
+            final_layer = self.mlp[-2]  # Layer before sigmoid
+            if hasattr(final_layer, 'bias') and final_layer.bias is not None:
+                # Initialize first output to have much higher probability
+                final_layer.bias[0] = 3.0  # sigmoid(3.0) ≈ 0.95
+                if len(final_layer.bias) > 1:
+                    final_layer.bias[1:] = -3.0  # sigmoid(-3.0) ≈ 0.05
     
     def _init_weights(self, module):
         """Initialize network weights."""

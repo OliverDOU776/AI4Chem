@@ -18,7 +18,7 @@ class DataNormalizer:
     - Percentage features (PE, PP, PS, PVC, OTHER): scale from [0,100] to [0,1]
     - Temperature: standardize (z-score normalization) 
     - Catalyst: already binary [0,1]
-    - Outputs: scale from [0,104] to [0,1.04] (slightly above 1 for flexibility)
+    - Outputs: scale from [0,max_value] to [0,1] using actual data range
     """
     
     def __init__(self):
@@ -109,28 +109,36 @@ class DataNormalizer:
         Normalize output targets.
         
         Args:
-            y: (B, D) output tensor in original scale [0, 104]
+            y: (B, D) output tensor in original scale [0, ~104]
             
         Returns:
-            y_norm: normalized outputs [0, 1.04]
+            y_norm: normalized outputs [0, 1]
         """
         if not self.fitted:
             raise ValueError("Normalizer not fitted. Call fit() first.")
         
-        # Scale to [0, 1.04] for slight flexibility above 1.0
-        return y / 100.0
+        # Use actual data range for proper normalization
+        y_min = self.output_stats['min']
+        y_max = self.output_stats['max']
+        
+        # Scale to [0, 1] using actual data range
+        return (y - y_min) / (y_max - y_min)
     
     def denormalize_outputs(self, y_norm: torch.Tensor) -> torch.Tensor:
         """
         Convert normalized outputs back to original scale.
         
         Args:
-            y_norm: (B, D) normalized outputs [0, 1.04]
+            y_norm: (B, D) normalized outputs [0, 1]
             
         Returns:
-            y: outputs in original scale [0, 104]
+            y: outputs in original scale [0, ~104]
         """
-        return y_norm * 100.0
+        y_min = self.output_stats['min']
+        y_max = self.output_stats['max']
+        
+        # Convert back to original scale
+        return y_norm * (y_max - y_min) + y_min
     
     def save(self, path: str) -> None:
         """Save normalizer parameters."""

@@ -2,19 +2,24 @@
 Stage 0: Pretraining with masked feature reconstruction.
 """
 
+import sys
+from pathlib import Path
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
 import pandas as pd
 import numpy as np
-from pathlib import Path
 from typing import Tuple
 import argparse
 
-from model.encoder import MaskedSharedEncoder
-from data_io.dataset import load_dataset
-from utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping
+from src.model.encoder import MaskedSharedEncoder
+from src.data_io.dataset import load_dataset
+from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping
 
 
 class MaskedReconstructionModel(nn.Module):
@@ -155,7 +160,15 @@ def main():
     
     # Load data
     df, input_cols, _ = load_dataset(Path(args.data_path))
-    X = torch.tensor(df[input_cols].values, dtype=torch.float32)
+    # Normalize input features to improve training stability
+    X_df = df[input_cols]
+    means = X_df.mean()
+    stds = X_df.std().replace(0, 1)
+    X_normed = (X_df - means) / stds
+    # Save normalization parameters for downstream use
+    np.save(output_dir / "pretrain_input_means.npy", means.values)
+    np.save(output_dir / "pretrain_input_stds.npy", stds.values)
+    X = torch.tensor(X_normed.values, dtype=torch.float32)
     
     # Train/val split
     n_samples = len(X)
