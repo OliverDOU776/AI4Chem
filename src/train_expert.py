@@ -48,12 +48,14 @@ class ExpertModel(nn.Module):
         # Expert prediction
         expert_pred = self.expert_head(z)
         
-        # Apply constraints if applicable (simplified)
-        expert_pred = torch.relu(expert_pred)  # Basic non-negativity
+        # Apply constraints if applicable
+        expert_pred = torch.relu(expert_pred)  # Ensure non-negativity
         
         # Normalize to ensure sum <= 1 (mass balance)
+        # Use a smoother normalization that preserves relative ratios
         total = expert_pred.sum(1, keepdim=True).clamp(min=1e-8)
-        expert_pred = torch.where(total > 1, expert_pred / total, expert_pred)
+        scale = torch.where(total > 1, 1.0 / total, torch.ones_like(total))
+        expert_pred = expert_pred * scale
         
         return expert_pred
 
@@ -63,7 +65,7 @@ def train_epoch(
     dataloader: DataLoader,
     optimizer: optim.Optimizer,
     device: torch.device,
-    lambda_h: float = 0.01  # Further reduced for training stability
+    lambda_h: float = 0.01
 ) -> dict:
     """Train for one epoch."""
     model.train()
@@ -80,24 +82,31 @@ def train_epoch(
         # Forward pass
         y_pred = model(x, mask)
         
-        # MSE loss
-        mse_loss = mse_no_nan(y_pred, y)
+        # MSE loss (only on available targets)
+        valid_mask = ~torch.isnan(y)
+        if valid_mask.any():
+            mse_loss = ((y_pred[valid_mask] - y[valid_mask]) ** 2).mean()
+        else:
+            mse_loss = torch.tensor(0.0, device=device)
         
-        # Simple mass balance loss (sum should be <= 1, but allow for realistic ranges)
-        # Normalized outputs typically sum to ~0.96, so only penalize if sum > 1.05
-        mass_balance_penalty = torch.relu(y_pred.sum(1) - 1.05).mean()
+        # Constraint loss
+        constraint_loss = mass_balance_loss(y_pred) + constraint_violation_loss(y_pred)
         
         # Total loss
-        loss = mse_loss + lambda_h * mass_balance_penalty
+        loss = mse_loss + lambda_h * constraint_loss
         
         # Backward pass
         optimizer.zero_grad()
         loss.backward()
+        
+        # Gradient clipping
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        
         optimizer.step()
         
         total_loss += loss.item()
         total_mse += mse_loss.item()
-        total_constraint += mass_balance_penalty.item()
+        total_constraint += constraint_loss.item()
         n_batches += 1
     
     return {
@@ -219,12 +228,27 @@ def train_expert(
     # Create model
     model = ExpertModel(encoder, expert_head, projector, exp_cols).to(device)
     
-    # Optimizer (only expert head parameters)
-    optimizer = optim.AdamW(expert_head.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    # Optimizer with lower learning rate and higher weight decay
+    optimizer = optim.AdamW(
+        expert_head.parameters(),
+        lr=1e-4,  # Lower learning rate
+        weight_decay=1e-4,  # Higher weight decay
+        betas=(0.9, 0.999)
+    )
+    
+    # Learning rate scheduler
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer,
+        mode='min',
+        factor=0.5,
+        patience=5,
+        min_lr=1e-6,
+        verbose=True
+    )
     
     # Training setup
     metrics = MetricsTracker()
-    early_stopping = EarlyStopping(patience=args.patience, min_delta=1e-5)
+    early_stopping = EarlyStopping(patience=args.patience, min_delta=1e-4)  # Increased min_delta
     
     logger.info(f"Expert {expert_idx + 1} has {sum(p.numel() for p in expert_head.parameters())} trainable parameters")
     
@@ -233,6 +257,9 @@ def train_expert(
     for epoch in range(args.epochs):
         train_metrics = train_epoch(model, train_loader, optimizer, device, args.lambda_h)
         val_metrics = validate_epoch(model, val_loader, device, args.lambda_h)
+        
+        # Update learning rate
+        scheduler.step(val_metrics["loss"])
         
         metrics.update(
             epoch=epoch,
@@ -248,7 +275,8 @@ def train_expert(
             f"Epoch {epoch+1}/{args.epochs}: "
             f"train_loss={train_metrics['loss']:.6f}, "
             f"val_loss={val_metrics['loss']:.6f}, "
-            f"val_mse={val_metrics['mse']:.6f}"
+            f"val_mse={val_metrics['mse']:.6f}, "
+            f"lr={optimizer.param_groups[0]['lr']:.2e}"
         )
         
         # Save best model

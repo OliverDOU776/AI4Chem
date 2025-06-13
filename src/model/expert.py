@@ -32,29 +32,28 @@ class ExpertHead(nn.Module):
         self.mlp = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
             nn.ReLU(),
+            nn.Dropout(0.1),  # Add dropout for regularization
             nn.Linear(hidden_dim, hidden_dim),
             nn.ReLU(),
+            nn.Dropout(0.1),  # Add dropout for regularization
             nn.Linear(hidden_dim, out_dim),
-            nn.Sigmoid()  # Constrain outputs to [0,1] range
+            nn.Softplus()  # Use Softplus instead of Sigmoid for non-negative outputs
         )
         
         # Initialize weights
         self.apply(self._init_weights)
         
-        # Better initialization for final layer bias to match target distribution
-        # Most outputs are dominated by the first column (Liquid yield)
+        # Initialize final layer with smaller values
         with torch.no_grad():
-            final_layer = self.mlp[-2]  # Layer before sigmoid
+            final_layer = self.mlp[-2]  # Layer before Softplus
             if hasattr(final_layer, 'bias') and final_layer.bias is not None:
-                # Initialize first output to have much higher probability
-                final_layer.bias[0] = 3.0  # sigmoid(3.0) ≈ 0.95
-                if len(final_layer.bias) > 1:
-                    final_layer.bias[1:] = -3.0  # sigmoid(-3.0) ≈ 0.05
+                final_layer.bias.data.fill_(0.0)  # Initialize to zero
     
     def _init_weights(self, module):
         """Initialize network weights."""
         if isinstance(module, nn.Linear):
-            torch.nn.init.xavier_uniform_(module.weight)
+            # Use Kaiming initialization for ReLU activations
+            torch.nn.init.kaiming_normal_(module.weight, nonlinearity='relu')
             if module.bias is not None:
                 torch.nn.init.zeros_(module.bias)
     

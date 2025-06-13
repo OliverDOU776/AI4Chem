@@ -1,0 +1,205 @@
+{
+  "data_info": {
+    "dataset_path": "data\\raw\\all.xlsx",
+    "n_samples": 715,
+    "n_samples_used": 714,
+    "input_columns": [
+      "PE",
+      "PP",
+      "PS",
+      "PVC",
+      "OTHER",
+      "Reaction temperature (\u2103)",
+      "Catalyst"
+    ],
+    "output_columns": [
+      "Gas",
+      "Liquid",
+      "Solid"
+    ]
+  },
+  "missing_analysis": {
+    "total_samples": 715,
+    "missing_by_column": {
+      "PE": 1,
+      "PP": 1,
+      "PS": 2,
+      "PVC": 1,
+      "OTHER": 1,
+      "Reaction temperature (\u2103)": 1,
+      "Catalyst": 1,
+      "Liquid": 1,
+      "Gas": 58,
+      "Solid": 58,
+      "Gasoline range hydrocarbons (C5-C12)": 505,
+      "Diesel range hydrocarbons (C13-C20)": 512,
+      "Wax (>C21)": 478,
+      "Aromatics": 310,
+      "BTX": 504,
+      "Styrene": 513
+    },
+    "missing_percentage": {
+      "PE": 0.13986013986013987,
+      "PP": 0.13986013986013987,
+      "PS": 0.27972027972027974,
+      "PVC": 0.13986013986013987,
+      "OTHER": 0.13986013986013987,
+      "Reaction temperature (\u2103)": 0.13986013986013987,
+      "Catalyst": 0.13986013986013987,
+      "Liquid": 0.13986013986013987,
+      "Gas": 8.111888111888112,
+      "Solid": 8.111888111888112,
+      "Gasoline range hydrocarbons (C5-C12)": 70.62937062937063,
+      "Diesel range hydrocarbons (C13-C20)": 71.60839160839161,
+      "Wax (>C21)": 66.85314685314685,
+      "Aromatics": 43.35664335664335,
+      "BTX": 70.4895104895105,
+      "Styrene": 71.74825174825175
+    },
+    "samples_with_missing": "650",
+    "complete_samples": "65",
+    "missing_patterns": {
+      "(False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False)": 65,
+      "(False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, True)": 3,
+      "(False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, False)": 5,
+      "(False, False, False, False, False, False, False, False, False, False, False, False, False, False, True, True)": 23,
+      "(False, False, False, False, False, False, False, False, False, False, False, False, False, True, True, True)": 52,
+      "(False, False, False, False, False, False, False, False, False, False, False, True, True, True, True, True)": 7,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, False, False, False, False)": 5,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, False, False, True, True)": 2,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, False, True, False, True)": 2,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, False, True, True, True)": 24,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, False, False, False)": 112,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, False, False, True)": 13,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, False, True, False)": 3,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, False, True, True)": 118,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, True, False, False)": 9,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, True, True, False)": 1,
+      "(False, False, False, False, False, False, False, False, False, False, True, True, True, True, True, True)": 212,
+      "(False, False, False, False, False, False, False, False, True, True, False, False, False, False, False, False)": 1,
+      "(False, False, False, False, False, False, False, False, True, True, False, False, False, False, True, True)": 54,
+      "(False, False, False, False, False, False, False, False, True, True, True, True, False, False, False, False)": 1,
+      "(False, False, False, False, False, False, False, False, True, True, True, True, True, True, True, True)": 1,
+      "(False, False, True, False, False, False, False, False, False, False, True, True, True, True, True, True)": 1,
+      "(True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True)": 1
+    }
+  },
+  "model_results": {
+    "rf_mean": {
+      "mse_mean": 276.24202642218916,
+      "mse_std": 30.862030408981685,
+      "r2_mean": 0.5605195679794177,
+      "r2_std": 0.045890374944277654,
+      "mae_mean": 10.868059085056506,
+      "mae_std": 0.36805645330255377,
+      "missing_strategy": "mean_fill",
+      "n_folds_successful": 5,
+      "model_name": "Random Forest (Mean Fill)"
+    },
+    "rf_knn": {
+      "mse_mean": 276.52423300899056,
+      "mse_std": 31.046374209107533,
+      "r2_mean": 0.5608373921558717,
+      "r2_std": 0.045969272509304875,
+      "mae_mean": 10.87348971659653,
+      "mae_std": 0.36545536047832083,
+      "missing_strategy": "knn_fill",
+      "n_folds_successful": 5,
+      "model_name": "Random Forest (KNN Fill)"
+    },
+    "rf_chemistry": {
+      "mse_mean": 276.1395588290454,
+      "mse_std": 31.107914010828107,
+      "r2_mean": 0.5607483690128776,
+      "r2_std": 0.04722895658192029,
+      "mae_mean": 10.866383965666579,
+      "mae_std": 0.3778370916989904,
+      "missing_strategy": "chemistry_aware",
+      "n_folds_successful": 5,
+      "model_name": "Random Forest (Chemistry-Aware)"
+    },
+    "gbm_mean": {
+      "mse_mean": 268.38429085679115,
+      "mse_std": 30.688460684547884,
+      "r2_mean": 0.5633853789495367,
+      "r2_std": 0.04028788755723575,
+      "mae_mean": 11.01769033800311,
+      "mae_std": 0.5313253990576021,
+      "missing_strategy": "mean_fill",
+      "n_folds_successful": 5,
+      "model_name": "Gradient Boosting (Mean Fill)"
+    },
+    "gbm_knn": {
+      "mse_mean": 269.82860671970735,
+      "mse_std": 30.132392854868655,
+      "r2_mean": 0.5595054104168834,
+      "r2_std": 0.03681950770686499,
+      "mae_mean": 11.05536548495971,
+      "mae_std": 0.5189454781629491,
+      "missing_strategy": "knn_fill",
+      "n_folds_successful": 5,
+      "model_name": "Gradient Boosting (KNN Fill)"
+    },
+    "mlp_mean": {
+      "mse_mean": 379.2135072930018,
+      "mse_std": 96.26305452316227,
+      "r2_mean": 0.3712190521652833,
+      "r2_std": 0.1083270921160921,
+      "mae_mean": 13.796558692757051,
+      "mae_std": 1.9070323305100327,
+      "missing_strategy": "mean_fill",
+      "n_folds_successful": 5,
+      "model_name": "MLP Neural Network (Mean Fill)"
+    },
+    "mlp_iterative": {
+      "mse_mean": 379.45171344439086,
+      "mse_std": 96.13158121824758,
+      "r2_mean": 0.37051776082005355,
+      "r2_std": 0.10698319219642179,
+      "mae_mean": 13.80185580424084,
+      "mae_std": 1.9011644410352746,
+      "missing_strategy": "iterative_fill",
+      "n_folds_successful": 5,
+      "model_name": "MLP Neural Network (Iterative Fill)"
+    },
+    "ridge_mean": {
+      "mse_mean": 416.32690819291093,
+      "mse_std": 54.82482079660428,
+      "r2_mean": 0.29053147577281413,
+      "r2_std": 0.04215823820801271,
+      "mae_mean": 14.736116150754665,
+      "mae_std": 1.0032359037492722,
+      "missing_strategy": "mean_fill",
+      "n_folds_successful": 5,
+      "model_name": "Ridge Regression (Mean Fill)"
+    },
+    "lasso_knn": {
+      "error": "MultiOutputRegressor.__init__() got an unexpected keyword argument 'estimator__alpha'"
+    },
+    "svr_chemistry": {
+      "mse_mean": 413.9748748713635,
+      "mse_std": 46.551904716805495,
+      "r2_mean": 0.2778497656243091,
+      "r2_std": 0.03225580195866392,
+      "mae_mean": 13.623021749547167,
+      "mae_std": 0.8825858413153769,
+      "missing_strategy": "chemistry_aware",
+      "n_folds_successful": 5,
+      "model_name": "SVR (Chemistry-Aware)"
+    }
+  },
+  "best_models": {
+    "lowest_mse": {
+      "model": "gbm_mean",
+      "value": 268.38429085679115
+    },
+    "highest_r2": {
+      "model": "gbm_mean",
+      "value": 0.5633853789495367
+    },
+    "lowest_mae": {
+      "model": "rf_chemistry",
+      "value": 10.866383965666579
+    }
+  }
+}
