@@ -27,3 +27,8 @@ for correlations, we'll report the correlations of different models' setting and
 4/ complete the MoE design and training code
 5. paper completion
 
+
+
+
+TODO:
+1. liquid > 100?
