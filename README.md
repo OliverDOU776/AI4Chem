@@ -10,16 +10,9 @@ This repository implements a novel machine learning approach for predicting poly
 - **Missingness-aware gating** handling incomplete data
 - **Advanced chemistry rules** preserving elemental balance and reaction specificity
 
-## 🚀 Web Demo
+## 🌐 Web Demo Features
 
-### Quick Start
-```bash
-python demo_ui.py
-```
-
-Visit `http://localhost:5000` for the main prediction interface or `http://localhost:5000/optimize` for parameter optimization.
-
-### Features
+![alt text](fig/image.png)
 
 **Main Prediction Interface (`/`):**
 - **Real PC-MG-MoE Model**: Uses the actual trained neural network model
@@ -31,11 +24,87 @@ Visit `http://localhost:5000` for the main prediction interface or `http://local
 - **Expert Routing Visualization**: Shows which expert network handled the prediction
 - **Chemistry Validation**: Real-time mass balance checking and constraint verification
 
+![alt text](fig/image-1.png)
+
 **Parameter Optimizer (`/optimize`):**
 - **Lab-Configurable Constraints**: Customize parameter ranges based on your equipment
 - **Monte Carlo Optimization**: Intelligent sampling within lab constraints
 - **Multi-Product Targeting**: Optimize for Gas, Liquid, Solid, or detailed products
 - **Top 5 Results**: Ranked optimal conditions with complete process details
+
+## 🚀 Quick Start
+
+### 1. Environment Setup
+
+**Create and activate virtual environment:**
+
+**Linux/macOS:**
+```bash
+# Create virtual environment
+python -m venv ai4chem_env
+
+# Activate virtual environment
+source ai4chem_env/bin/activate
+```
+
+**Windows:**
+```powershell
+# Create virtual environment
+python -m venv ai4chem_env
+
+# Activate virtual environment
+ai4chem_env\Scripts\Activate.ps1
+# Or for Command Prompt: ai4chem_env\Scripts\activate.bat
+```
+
+### 2. Installation
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd AI4Chem
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 3. Dataset Analysis
+
+Explore and analyze the polymer pyrolysis dataset using our interactive Jupyter notebook:
+
+```bash
+# Start Jupyter notebook server
+jupyter notebook
+
+# Open the data exploration notebook
+# Navigate to: notebooks/01_data_eda.ipynb
+```
+
+The notebook `01_data_eda.ipynb` provides comprehensive analysis of:
+- Dataset structure and composition
+- Polymer feedstock distributions
+- Temperature and catalyst effects
+- Product yield patterns and correlations
+- Missing data analysis
+- Statistical summaries and visualizations
+
+### 4. Web Demo
+
+This project includes a web-based demonstration interface for real-time predictions and parameter optimization.
+
+```bash
+python demo_ui.py
+```
+
+Visit `http://localhost:5000` for the main prediction interface or `http://localhost:5000/optimize` for parameter optimization.
+
+## 📋 Prerequisites
+
+- **Python**: 3.11+ recommended
+- **Operating System**: Windows 10+, Linux (Ubuntu 18.04+), or macOS 10.15+
+- **Memory**: 4GB RAM minimum, 8GB recommended
+- **Storage**: 2GB free space for models and data
+
 
 ## 🧪 Model Architecture
 
@@ -68,37 +137,6 @@ Visit `http://localhost:5000` for the main prediction interface or `http://local
 - **PVC Constraints**: No styrene production from PVC feedstock
 - **PS Preferences**: Polystyrene favors aromatic and styrene products
 - **Temperature Effects**: Higher temperatures increase gas yields
-
-## ⚙️ Installation & Setup
-
-### Prerequisites
-- Python 3.11+
-- PyTorch 2.3+
-- Scientific computing stack (pandas, numpy, scikit-learn)
-
-### Installation
-```bash
-# Clone repository
-git clone <repository-url>
-cd AI4Chem
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run demo
-python demo_ui.py
-```
-
-### Dependencies
-```
-torch>=2.3.0
-pandas>=2.2.0
-numpy>=1.26.0
-scikit-learn>=1.4.0
-flask>=2.3.0
-matplotlib>=3.7.0
-openpyxl>=3.1.0
-```
 
 ## 🎯 Usage Examples
 
