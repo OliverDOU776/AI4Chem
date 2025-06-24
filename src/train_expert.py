@@ -65,7 +65,8 @@ def train_epoch(
     dataloader: DataLoader,
     optimizer: optim.Optimizer,
     device: torch.device,
-    lambda_h: float = 0.01
+    lambda_h: float = 0.01,
+    col_idx: dict = None
 ) -> dict:
     """Train for one epoch."""
     model.train()
@@ -90,7 +91,9 @@ def train_epoch(
             mse_loss = torch.tensor(0.0, device=device)
         
         # Constraint loss
-        constraint_loss = mass_balance_loss(y_pred) + constraint_violation_loss(y_pred)
+        constraint_loss = mass_balance_loss(y_pred)
+        if col_idx is not None:
+            constraint_loss += constraint_violation_loss(y_pred, col_idx)
         
         # Total loss
         loss = mse_loss + lambda_h * constraint_loss
@@ -180,6 +183,9 @@ def train_expert(
     sub_path = Path(f"data/raw/sub{expert_idx + 1}.xlsx")
     df, input_cols, output_cols = load_dataset(sub_path)
     
+    # Create column index mapping for this expert's output columns
+    expert_col_idx = {col: idx for idx, col in enumerate(output_cols)}
+    
     # Create dataset
     dataset = ChemDataset(df, input_cols, output_cols)
     
@@ -219,8 +225,8 @@ def train_expert(
     expert_head = ExpertHead(args.hidden_dim, len(output_cols))
     
     # Create projection layer
-    col_idx = get_global_column_mapping()
-    projector = ProjectionLayer(col_idx)
+    global_col_idx = get_global_column_mapping()
+    projector = ProjectionLayer(global_col_idx)
     
     # Get expert column indices
     exp_cols = get_expert_column_indices()[expert_idx]
@@ -242,8 +248,7 @@ def train_expert(
         mode='min',
         factor=0.5,
         patience=5,
-        min_lr=1e-6,
-        verbose=True
+        min_lr=1e-6
     )
     
     # Training setup
@@ -255,7 +260,7 @@ def train_expert(
     # Training loop
     best_val_loss = float('inf')
     for epoch in range(args.epochs):
-        train_metrics = train_epoch(model, train_loader, optimizer, device, args.lambda_h)
+        train_metrics = train_epoch(model, train_loader, optimizer, device, args.lambda_h, expert_col_idx)
         val_metrics = validate_epoch(model, val_loader, device, args.lambda_h)
         
         # Update learning rate

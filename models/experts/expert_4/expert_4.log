@@ -122,3 +122,42 @@
 2025-06-11 10:34:52,377 - expert_4 - INFO - Epoch 4/5: train_loss=1100.872050, val_loss=1348.857544, val_mse=1348.857544
 2025-06-11 10:34:52,393 - expert_4 - INFO - Epoch 5/5: train_loss=1106.903402, val_loss=1348.854980, val_mse=1348.854980
 2025-06-11 10:34:52,407 - expert_4 - INFO - Expert 4 training completed!
+2025-06-24 21:26:35,237 - expert_4 - INFO - Training expert 4
+2025-06-24 21:26:35,286 - expert_4 - INFO - Loaded pretrained encoder
+2025-06-24 21:26:35,290 - expert_4 - INFO - Expert 4 has 197891 trainable parameters
+2025-06-24 21:26:35,302 - expert_4 - INFO - Epoch 1/100: train_loss=1092.625773, val_loss=1050.035645, val_mse=1050.035645, lr=1.00e-04
+2025-06-24 21:26:35,319 - expert_4 - INFO - Epoch 2/100: train_loss=1141.777995, val_loss=1045.913330, val_mse=1045.913330, lr=1.00e-04
+2025-06-24 21:26:35,335 - expert_4 - INFO - Epoch 3/100: train_loss=1072.178792, val_loss=1043.248413, val_mse=1043.248413, lr=1.00e-04
+2025-06-24 21:26:35,353 - expert_4 - INFO - Epoch 4/100: train_loss=1114.028768, val_loss=1041.764282, val_mse=1041.764282, lr=1.00e-04
+2025-06-24 21:26:35,369 - expert_4 - INFO - Epoch 5/100: train_loss=1143.106527, val_loss=1041.008911, val_mse=1041.008911, lr=1.00e-04
+2025-06-24 21:26:35,386 - expert_4 - INFO - Epoch 6/100: train_loss=1070.067118, val_loss=1040.660767, val_mse=1040.660767, lr=1.00e-04
+2025-06-24 21:26:35,402 - expert_4 - INFO - Epoch 7/100: train_loss=1225.419108, val_loss=1040.515137, val_mse=1040.515137, lr=1.00e-04
+2025-06-24 21:26:35,418 - expert_4 - INFO - Epoch 8/100: train_loss=1064.228455, val_loss=1040.455444, val_mse=1040.455444, lr=1.00e-04
+2025-06-24 21:26:35,436 - expert_4 - INFO - Epoch 9/100: train_loss=1156.995341, val_loss=1040.432861, val_mse=1040.432861, lr=1.00e-04
+2025-06-24 21:26:35,452 - expert_4 - INFO - Epoch 10/100: train_loss=1056.296712, val_loss=1040.424927, val_mse=1040.424927, lr=1.00e-04
+2025-06-24 21:26:35,471 - expert_4 - INFO - Epoch 11/100: train_loss=1088.526957, val_loss=1040.422241, val_mse=1040.422241, lr=1.00e-04
+2025-06-24 21:26:35,487 - expert_4 - INFO - Epoch 12/100: train_loss=1049.327738, val_loss=1040.421387, val_mse=1040.421387, lr=1.00e-04
+2025-06-24 21:26:35,504 - expert_4 - INFO - Epoch 13/100: train_loss=1081.060242, val_loss=1040.421021, val_mse=1040.421021, lr=5.00e-05
+2025-06-24 21:26:35,520 - expert_4 - INFO - Epoch 14/100: train_loss=996.575114, val_loss=1040.420898, val_mse=1040.420898, lr=5.00e-05
+2025-06-24 21:26:35,537 - expert_4 - INFO - Epoch 15/100: train_loss=1245.584493, val_loss=1040.420776, val_mse=1040.420776, lr=5.00e-05
+2025-06-24 21:26:35,554 - expert_4 - INFO - Epoch 16/100: train_loss=1097.727804, val_loss=1040.420776, val_mse=1040.420776, lr=5.00e-05
+2025-06-24 21:26:35,571 - expert_4 - INFO - Epoch 17/100: train_loss=1063.839478, val_loss=1040.420776, val_mse=1040.420776, lr=5.00e-05
+2025-06-24 21:26:35,587 - expert_4 - INFO - Epoch 18/100: train_loss=1084.754028, val_loss=1040.420776, val_mse=1040.420776, lr=5.00e-05
+2025-06-24 21:26:35,604 - expert_4 - INFO - Epoch 19/100: train_loss=1098.430176, val_loss=1040.420776, val_mse=1040.420776, lr=2.50e-05
+2025-06-24 21:26:35,618 - expert_4 - INFO - Epoch 20/100: train_loss=1118.761556, val_loss=1040.420776, val_mse=1040.420776, lr=2.50e-05
+2025-06-24 21:26:35,632 - expert_4 - INFO - Epoch 21/100: train_loss=1120.766805, val_loss=1040.420776, val_mse=1040.420776, lr=2.50e-05
+2025-06-24 21:26:35,647 - expert_4 - INFO - Epoch 22/100: train_loss=1066.048401, val_loss=1040.420776, val_mse=1040.420776, lr=2.50e-05
+2025-06-24 21:26:35,662 - expert_4 - INFO - Epoch 23/100: train_loss=1192.866191, val_loss=1040.420776, val_mse=1040.420776, lr=2.50e-05
+2025-06-24 21:26:35,676 - expert_4 - INFO - Epoch 24/100: train_loss=1023.374166, val_loss=1040.420654, val_mse=1040.420654, lr=2.50e-05
+2025-06-24 21:26:35,692 - expert_4 - INFO - Epoch 25/100: train_loss=1087.308350, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,706 - expert_4 - INFO - Epoch 26/100: train_loss=1102.668884, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,720 - expert_4 - INFO - Epoch 27/100: train_loss=1065.532145, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,734 - expert_4 - INFO - Epoch 28/100: train_loss=1135.687378, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,749 - expert_4 - INFO - Epoch 29/100: train_loss=1094.748901, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,764 - expert_4 - INFO - Epoch 30/100: train_loss=1033.863566, val_loss=1040.420654, val_mse=1040.420654, lr=1.25e-05
+2025-06-24 21:26:35,778 - expert_4 - INFO - Epoch 31/100: train_loss=1048.567912, val_loss=1040.420654, val_mse=1040.420654, lr=6.25e-06
+2025-06-24 21:26:35,792 - expert_4 - INFO - Epoch 32/100: train_loss=1106.359049, val_loss=1040.420654, val_mse=1040.420654, lr=6.25e-06
+2025-06-24 21:26:35,806 - expert_4 - INFO - Epoch 33/100: train_loss=1126.880188, val_loss=1040.420654, val_mse=1040.420654, lr=6.25e-06
+2025-06-24 21:26:35,820 - expert_4 - INFO - Epoch 34/100: train_loss=1115.127604, val_loss=1040.420654, val_mse=1040.420654, lr=6.25e-06
+2025-06-24 21:26:35,824 - expert_4 - INFO - Early stopping at epoch 34
+2025-06-24 21:26:35,826 - expert_4 - INFO - Expert 4 training completed!

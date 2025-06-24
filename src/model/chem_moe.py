@@ -170,8 +170,8 @@ class ChemMoE(nn.Module):
         y_final = (expert_stack * alpha_expanded).sum(dim=2)  # (B, global_output_dim)
         
         # Apply chemical constraints with appropriate strength
-        # Higher strength during inference, lower during training
-        strength = 0.8 if not self.training else 0.2
+        # Higher strength during inference, moderate during training
+        strength = 0.95 if not self.training else 0.5
         
         # Extract PS mask from PS values if not provided
         if ps_mask is None:
@@ -183,6 +183,14 @@ class ChemMoE(nn.Module):
         self.last_x = x
             
         y_projected = soft_project_chem(y_final, self.col_idx, strength=strength, ps_mask=ps_mask)
+        
+        # Hard clipping to ensure physical constraints are never violated
+        # This is a safety measure to prevent liquid > 100% or sum > 100%
+        y_projected = torch.clamp(y_projected, min=0.0, max=1.0)
+        
+        # Final normalization to ensure sum ≤ 1
+        total = y_projected.sum(dim=1, keepdim=True)
+        y_projected = torch.where(total > 1.0, y_projected / total, y_projected)
         
         return y_projected, alpha_soft
     
@@ -238,16 +246,16 @@ class ChemMoE(nn.Module):
                 ps_col_idx = 2
                 ps_mask = self.last_x[:, ps_col_idx] > 0
         
-        # Use hierarchical constraint loss with adaptive weights (drastically reduced to fix high losses)
+        # Use hierarchical constraint loss with adaptive weights (balanced for stability)
         base_weights = {
-            'mass_balance': 0.01,    # Reduced 10x more: 0.1 → 0.01
-            'non_negativity': 0.01,  # Reduced 10x more: 0.1 → 0.01  
-            'h2_balance': 0.005,     # Reduced 10x more: 0.05 → 0.005
-            'h3_upper': 0.005,       # Reduced 10x more: 0.05 → 0.005
-            'h3_lower': 0.005,       # Reduced 10x more: 0.05 → 0.005
-            'pvc_styrene': 0.01,     # Reduced 10x more: 0.1 → 0.01
-            'ps_styrene': 0.005,     # Reduced 10x more: 0.05 → 0.005
-            'ps_aromatics': 0.005    # Reduced 10x more: 0.05 → 0.005
+            'mass_balance': 0.05,    # Moderate weight to enforce sum ≤ 1
+            'non_negativity': 0.05,  # Moderate weight to enforce non-negative yields  
+            'h2_balance': 0.02,      # Lower weight for component balance
+            'h3_upper': 0.1,         # Higher weight to prevent liquid > 100%
+            'h3_lower': 0.02,        # Lower weight for lower bound
+            'pvc_styrene': 0.05,     # Conditional rule enforcement
+            'ps_styrene': 0.02,      # Conditional rule enforcement
+            'ps_aromatics': 0.02     # Conditional rule enforcement
         }
         
         # Scale weights based on constraint importance * lambda_constraints

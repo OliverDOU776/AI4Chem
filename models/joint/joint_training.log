@@ -90,3 +90,29 @@
 2025-06-08 19:45:58,937 - joint_training - INFO - Early stopping at epoch 16
 2025-06-08 19:46:00,362 - joint_training - INFO - Joint training completed!
 2025-06-08 20:27:35,130 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=3, batch_size=32, lr=0.0001, weight_decay=1e-05, hidden_dim=256, n_layers=8, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.1, val_split=0.2, patience=15, seed=42)
+2025-06-24 21:26:42,177 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=50, batch_size=64, lr=5e-05, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-24 21:26:42,474 - joint_training - INFO - Loaded pretrained encoder
+2025-06-24 21:26:42,476 - joint_training - INFO - Loaded expert 1
+2025-06-24 21:26:42,477 - joint_training - INFO - Loaded expert 2
+2025-06-24 21:26:42,478 - joint_training - INFO - Loaded expert 3
+2025-06-24 21:26:42,479 - joint_training - INFO - Loaded expert 4
+2025-06-24 21:26:42,480 - joint_training - INFO - Loaded trained gate
+2025-06-24 21:26:43,249 - joint_training - INFO - Model has 3516048 parameters
+2025-06-24 21:26:43,918 - joint_training - INFO - Epoch 1/50: train_loss=2094.753649, val_loss=2246.362793, val_mse=2246.362354, val_mass_balance=0.000000
+2025-06-24 21:26:44,218 - joint_training - INFO - Epoch 2/50: train_loss=2107.019403, val_loss=2246.362646, val_mse=2246.362158, val_mass_balance=0.000000
+2025-06-24 21:26:44,533 - joint_training - INFO - Epoch 3/50: train_loss=2073.504902, val_loss=2246.362451, val_mse=2246.361963, val_mass_balance=0.000000
+2025-06-24 21:26:44,840 - joint_training - INFO - Epoch 4/50: train_loss=2099.529650, val_loss=2246.362354, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:45,137 - joint_training - INFO - Epoch 5/50: train_loss=2095.232493, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:45,447 - joint_training - INFO - Epoch 6/50: train_loss=2089.145977, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:45,733 - joint_training - INFO - Epoch 7/50: train_loss=2103.171355, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:46,018 - joint_training - INFO - Epoch 8/50: train_loss=2109.159874, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:46,313 - joint_training - INFO - Epoch 9/50: train_loss=2091.433086, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:46,597 - joint_training - INFO - Epoch 10/50: train_loss=2079.287392, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:46,881 - joint_training - INFO - Epoch 11/50: train_loss=2076.536550, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:47,172 - joint_training - INFO - Epoch 12/50: train_loss=2081.983090, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:47,472 - joint_training - INFO - Epoch 13/50: train_loss=2097.214233, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:47,764 - joint_training - INFO - Epoch 14/50: train_loss=2104.325067, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:48,059 - joint_training - INFO - Epoch 15/50: train_loss=2071.177458, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:48,354 - joint_training - INFO - Epoch 16/50: train_loss=2078.159122, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
+2025-06-24 21:26:48,401 - joint_training - INFO - Early stopping at epoch 16
+2025-06-24 21:26:49,760 - joint_training - INFO - Joint training completed!

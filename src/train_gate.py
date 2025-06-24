@@ -142,7 +142,7 @@ def train_epoch(
         "mse": total_mse / n_batches,
         "entropy": total_entropy / n_batches,
         "balance": total_balance / n_batches,
-        "expert_usage": (expert_usage / n_batches).cpu().numpy().tolist()
+        "expert_usage": (expert_usage / n_batches).detach().cpu().numpy().tolist()
     }
 
 
@@ -200,7 +200,7 @@ def validate_epoch(
         "mse": total_mse / n_batches,
         "entropy": total_entropy / n_batches,
         "balance": total_balance / n_batches,
-        "expert_usage": (expert_usage / n_batches).cpu().numpy().tolist()
+        "expert_usage": (expert_usage / n_batches).detach().cpu().numpy().tolist()
     }
 
 
