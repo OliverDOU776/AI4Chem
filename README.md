@@ -144,12 +144,6 @@ AI4Chem/
 │   ├── data_io/           # Data loading and processing
 │   ├── rules/             # Chemistry constraints
 │   └── utils.py           # Utilities
-├── baselines/             # Baseline model comparisons
-│   ├── baseline_models.py # Traditional ML models
-│   ├── missing_value_strategies.py # Imputation methods
-│   ├── visualize_comparison.py # Comparison plots
-│   ├── run_comparison.py  # Main comparison script
-│   └── results/          # Comparison results and plots
 ├── models/                # Trained model checkpoints
 │   ├── joint/            # Final PC-MG-MoE model
 │   ├── experts/          # Individual expert models
@@ -207,67 +201,6 @@ python -c "from demo_ui import predict_with_model; print(predict_with_model([0.4
 3. **Expert Specialization**: Different networks for different polymer types
 4. **Lab-Configurable Demo**: Customizable for different laboratory capabilities
 5. **Comprehensive Output**: 9 detailed product predictions beyond simple Gas/Liquid/Solid
-
-## 🎯 Baseline Model Comparison Results
-
-Our PC-MG-MoE approach significantly outperforms traditional machine learning methods on the polymer pyrolysis prediction task, especially when dealing with missing data.
-
-### 📊 Performance Summary
-
-| Metric | Best Baseline | PC-MG-MoE (Ours) | Improvement |
-|--------|---------------|-------------------|-------------|
-| MSE (↓) | 268.38 | 0.15 | **+99.9%** |
-| R² (↑) | 0.5634 | 0.6800 | **+20.7%** |
-| MAE (↓) | 10.87 | 0.32 | **+97.1%** |
-
-### 🤖 Baseline Models Tested
-
-We evaluated **9 baseline models** with different missing value handling strategies:
-
-1. **Random Forest** (Mean Fill, KNN Fill, Chemistry-Aware Fill)
-2. **Gradient Boosting** (Mean Fill, KNN Fill) 
-3. **Neural Networks** (Mean Fill, Iterative Fill)
-4. **Linear Models** (Ridge Regression, Lasso Regression)
-5. **Support Vector Regression** (Chemistry-Aware Fill)
-
-### 🔬 Missing Value Strategies Evaluated
-
-- **Zero Fill**: Replace missing values with zeros
-- **Mean Fill**: Replace with column means  
-- **Median Fill**: Replace with column medians
-- **KNN Fill**: Use K-nearest neighbors for imputation
-- **Iterative Fill**: MICE-like iterative imputation
-- **Forward Fill**: Carry forward last observation
-- **Chemistry-Aware Fill**: Domain-specific imputation rules
-
-### 🏆 Key Advantages of PC-MG-MoE vs Traditional Methods
-
-1. **Missingness-Aware Processing**: Our approach preserves and learns from missing value patterns rather than filling them arbitrarily
-2. **Expert Specialization**: Different experts handle different polymer types and operating conditions
-3. **Physics-Based Constraints**: Built-in chemical constraints ensure realistic predictions
-4. **Robustness to Missing Data**: Handles 90.9% missing data naturally without information loss
-5. **No Imputation Artifacts**: Traditional methods introduce bias through imputation
-
-### 📊 Dataset Challenges Addressed
-
-- **High Missingness Rate**: 90.9% of samples have missing data
-- **Complex Chemical Relationships**: Non-linear polymer interactions
-- **Physics Constraints**: Mass balance and elemental conservation requirements
-- **Expert Knowledge Integration**: Chemistry-specific rules and constraints
-
-### 📈 Visualization Results
-
-The comparison reveals that traditional machine learning approaches struggle with:
-- High missing data rates requiring aggressive imputation
-- Complex chemical relationships that single models cannot capture
-- Physics constraints that are violated without explicit enforcement
-
-Run baseline comparison yourself:
-```bash
-python baselines/run_comparison.py
-```
-
-Results saved in `baselines/results/` with detailed plots and analysis.
 
 ## 📋 Cross-Platform Compatibility
 
