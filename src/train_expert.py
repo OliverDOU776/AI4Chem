@@ -19,7 +19,8 @@ import argparse
 from src.model.encoder import MaskedSharedEncoder
 from src.model.expert import ExpertHead
 from src.model.projection import ProjectionLayer
-from src.data_io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from src.data_io.dataset import load_dataset, ChemDataset, get_global_column_mapping, get_expert_column_indices, load_all_datasets
+from src.data_io.normalizer import get_normalizer
 from src.rules.hard import mass_balance_loss, constraint_violation_loss
 from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 

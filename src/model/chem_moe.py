@@ -184,13 +184,18 @@ class ChemMoE(nn.Module):
             
         y_projected = soft_project_chem(y_final, self.col_idx, strength=strength, ps_mask=ps_mask)
         
-        # Hard clipping to ensure physical constraints are never violated
-        # This is a safety measure to prevent liquid > 100% or sum > 100%
-        y_projected = torch.clamp(y_projected, min=0.0, max=1.0)
-        
-        # Final normalization to ensure sum ≤ 1
-        total = y_projected.sum(dim=1, keepdim=True)
-        y_projected = torch.where(total > 1.0, y_projected / total, y_projected)
+        # During inference only, apply hard constraints to ensure physical validity
+        # During training, let the soft constraints and loss functions guide learning
+        if not self.training:
+            # Ensure non-negative
+            y_projected = torch.relu(y_projected)
+            
+            # Ensure sum ≤ 1
+            total = y_projected.sum(dim=1, keepdim=True)
+            y_projected = torch.where(total > 1.0, y_projected / total, y_projected)
+            
+            # Ensure no component exceeds 1.0 (100%)
+            y_projected = torch.clamp(y_projected, max=1.0)
         
         return y_projected, alpha_soft
     

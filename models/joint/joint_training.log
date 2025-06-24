@@ -116,3 +116,57 @@
 2025-06-24 21:26:48,354 - joint_training - INFO - Epoch 16/50: train_loss=2078.159122, val_loss=2246.362109, val_mse=2246.361865, val_mass_balance=0.000000
 2025-06-24 21:26:48,401 - joint_training - INFO - Early stopping at epoch 16
 2025-06-24 21:26:49,760 - joint_training - INFO - Joint training completed!
+2025-06-24 21:34:14,289 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=0.0001, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-24 21:34:14,578 - joint_training - INFO - Loaded pretrained encoder
+2025-06-24 21:34:14,579 - joint_training - INFO - Loaded expert 1
+2025-06-24 21:34:14,580 - joint_training - INFO - Loaded expert 2
+2025-06-24 21:34:14,581 - joint_training - INFO - Loaded expert 3
+2025-06-24 21:34:14,582 - joint_training - INFO - Loaded expert 4
+2025-06-24 21:34:14,583 - joint_training - INFO - Loaded trained gate
+2025-06-24 21:34:15,358 - joint_training - INFO - Model has 3516048 parameters
+2025-06-24 21:34:16,032 - joint_training - INFO - Epoch 1/100: train_loss=1735.747681, val_loss=2246.111328, val_mse=2246.104980, val_mass_balance=0.000000
+2025-06-24 21:34:16,346 - joint_training - INFO - Epoch 2/100: train_loss=1390.279650, val_loss=2245.929980, val_mse=2245.907520, val_mass_balance=0.000000
+2025-06-24 21:34:16,648 - joint_training - INFO - Epoch 3/100: train_loss=1022.164959, val_loss=2242.302637, val_mse=2242.265283, val_mass_balance=0.000000
+2025-06-24 21:34:16,934 - joint_training - INFO - Epoch 4/100: train_loss=913.726903, val_loss=2245.763916, val_mse=2245.717285, val_mass_balance=0.000000
+2025-06-24 21:34:17,243 - joint_training - INFO - Epoch 5/100: train_loss=900.949681, val_loss=2245.306299, val_mse=2245.259424, val_mass_balance=0.000000
+2025-06-24 21:34:17,537 - joint_training - INFO - Epoch 6/100: train_loss=887.834151, val_loss=2244.083008, val_mse=2244.037354, val_mass_balance=0.000000
+2025-06-24 21:34:17,826 - joint_training - INFO - Epoch 7/100: train_loss=863.984555, val_loss=2227.750391, val_mse=2227.705957, val_mass_balance=0.000000
+2025-06-24 21:34:18,115 - joint_training - INFO - Epoch 8/100: train_loss=900.568835, val_loss=2227.345459, val_mse=2227.299805, val_mass_balance=0.000000
+2025-06-24 21:34:18,440 - joint_training - INFO - Epoch 9/100: train_loss=879.215168, val_loss=2226.108057, val_mse=2226.060693, val_mass_balance=0.000000
+2025-06-24 21:34:18,770 - joint_training - INFO - Epoch 10/100: train_loss=870.687953, val_loss=2242.896729, val_mse=2242.850342, val_mass_balance=0.000000
+2025-06-24 21:34:19,078 - joint_training - INFO - Epoch 11/100: train_loss=883.824611, val_loss=2244.702051, val_mse=2244.656689, val_mass_balance=0.000000
+2025-06-24 21:34:19,385 - joint_training - INFO - Epoch 12/100: train_loss=888.032962, val_loss=2239.159863, val_mse=2239.118701, val_mass_balance=0.000000
+2025-06-24 21:34:19,674 - joint_training - INFO - Epoch 13/100: train_loss=840.220022, val_loss=2244.134961, val_mse=2244.098486, val_mass_balance=0.000000
+2025-06-24 21:34:19,961 - joint_training - INFO - Epoch 14/100: train_loss=862.241025, val_loss=2242.576318, val_mse=2242.544336, val_mass_balance=0.000000
+2025-06-24 21:34:20,246 - joint_training - INFO - Epoch 15/100: train_loss=800.171003, val_loss=2228.152295, val_mse=2228.113428, val_mass_balance=0.000000
+2025-06-24 21:34:20,548 - joint_training - INFO - Epoch 16/100: train_loss=772.004970, val_loss=2234.857764, val_mse=2234.830713, val_mass_balance=0.000000
+2025-06-24 21:34:20,594 - joint_training - INFO - Early stopping at epoch 16
+2025-06-24 21:34:21,829 - joint_training - INFO - Joint training completed!
+2025-06-24 21:40:53,176 - joint_training - INFO - Starting joint training with args: Namespace(encoder_path='models/pretrain/pretrained_encoder.pt', experts_dir='models/experts', gate_path='models/gate/best_gate.pt', output_dir='models/joint', epochs=100, batch_size=64, lr=0.0001, weight_decay=1e-05, hidden_dim=512, n_layers=10, lambda_soft=0.1, lambda_balance=0.01, lambda_constraints=0.5, val_split=0.2, patience=15, seed=42)
+2025-06-24 21:40:53,467 - joint_training - INFO - Loaded pretrained encoder
+2025-06-24 21:40:53,468 - joint_training - INFO - Loaded expert 1
+2025-06-24 21:40:53,469 - joint_training - INFO - Loaded expert 2
+2025-06-24 21:40:53,470 - joint_training - INFO - Loaded expert 3
+2025-06-24 21:40:53,471 - joint_training - INFO - Loaded expert 4
+2025-06-24 21:40:53,472 - joint_training - INFO - Loaded trained gate
+2025-06-24 21:40:54,246 - joint_training - INFO - Model has 3516048 parameters
+2025-06-24 21:40:54,988 - joint_training - INFO - Epoch 1/100: train_loss=1.162644, val_loss=0.128664, val_mse=0.128037, val_mass_balance=0.166132
+2025-06-24 21:40:55,379 - joint_training - INFO - Epoch 2/100: train_loss=0.083729, val_loss=0.082469, val_mse=0.082080, val_mass_balance=0.000169
+2025-06-24 21:40:55,776 - joint_training - INFO - Epoch 3/100: train_loss=0.052551, val_loss=0.078631, val_mse=0.078186, val_mass_balance=0.000000
+2025-06-24 21:40:56,169 - joint_training - INFO - Epoch 4/100: train_loss=0.049231, val_loss=0.077797, val_mse=0.077078, val_mass_balance=0.000013
+2025-06-24 21:40:56,538 - joint_training - INFO - Epoch 5/100: train_loss=0.044965, val_loss=0.074381, val_mse=0.073589, val_mass_balance=0.000085
+2025-06-24 21:40:56,907 - joint_training - INFO - Epoch 6/100: train_loss=0.043017, val_loss=0.071871, val_mse=0.071142, val_mass_balance=0.000046
+2025-06-24 21:40:57,278 - joint_training - INFO - Epoch 7/100: train_loss=0.040530, val_loss=0.071157, val_mse=0.070401, val_mass_balance=0.000076
+2025-06-24 21:40:57,646 - joint_training - INFO - Epoch 8/100: train_loss=0.041221, val_loss=0.071247, val_mse=0.070382, val_mass_balance=0.000051
+2025-06-24 21:40:58,013 - joint_training - INFO - Epoch 9/100: train_loss=0.039860, val_loss=0.070371, val_mse=0.069558, val_mass_balance=0.000009
+2025-06-24 21:40:58,379 - joint_training - INFO - Epoch 10/100: train_loss=0.037170, val_loss=0.068902, val_mse=0.068038, val_mass_balance=0.000070
+2025-06-24 21:40:58,748 - joint_training - INFO - Epoch 11/100: train_loss=0.039385, val_loss=0.069777, val_mse=0.068878, val_mass_balance=0.000338
+2025-06-24 21:40:59,115 - joint_training - INFO - Epoch 12/100: train_loss=0.037279, val_loss=0.068506, val_mse=0.067662, val_mass_balance=0.000096
+2025-06-24 21:40:59,481 - joint_training - INFO - Epoch 13/100: train_loss=0.036456, val_loss=0.067896, val_mse=0.067039, val_mass_balance=0.000081
+2025-06-24 21:40:59,847 - joint_training - INFO - Epoch 14/100: train_loss=0.034311, val_loss=0.068505, val_mse=0.067792, val_mass_balance=0.000070
+2025-06-24 21:41:00,215 - joint_training - INFO - Epoch 15/100: train_loss=0.034196, val_loss=0.068026, val_mse=0.067325, val_mass_balance=0.000026
+2025-06-24 21:41:00,583 - joint_training - INFO - Epoch 16/100: train_loss=0.033903, val_loss=0.068997, val_mse=0.068306, val_mass_balance=0.000000
+2025-06-24 21:41:00,948 - joint_training - INFO - Epoch 17/100: train_loss=0.033151, val_loss=0.068815, val_mse=0.068138, val_mass_balance=0.000000
+2025-06-24 21:41:01,329 - joint_training - INFO - Epoch 18/100: train_loss=0.034444, val_loss=0.067427, val_mse=0.066704, val_mass_balance=0.000000
+2025-06-24 21:41:01,395 - joint_training - INFO - Early stopping at epoch 18
+2025-06-24 21:41:02,682 - joint_training - INFO - Joint training completed!

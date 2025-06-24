@@ -23,12 +23,13 @@ from src.model.expert import ExpertHead
 from src.model.mas_gate import MASGate
 from src.model.projection import ProjectionLayer
 from src.data_io.dataset import load_all_datasets, ChemDataset, get_global_column_mapping, get_expert_column_indices
+from src.data_io.normalizer import get_normalizer
 from src.rules.hard import mass_balance_loss
 from src.rules.soft import soft_penalty
 from src.utils import set_seed, setup_logging, save_checkpoint, MetricsTracker, EarlyStopping, mse_no_nan
 
 
-def create_combined_dataset(datasets: dict, val_split: float = 0.2):
+def create_combined_dataset(datasets: dict, val_split: float = 0.2, normalizer=None):
     """Create combined dataset from all sub-datasets with global output padding."""
     all_datasets = []
     
@@ -49,19 +50,34 @@ def create_combined_dataset(datasets: dict, val_split: float = 0.2):
         
         # Create new dataset with padded outputs
         class PaddedDataset(torch.utils.data.Dataset):
-            def __init__(self, original_dataset, padded_y):
+            def __init__(self, original_dataset, padded_y, normalizer=None):
                 self.original = original_dataset
                 self.padded_y = padded_y
+                self.normalizer = normalizer
             
             def __len__(self):
                 return len(self.original)
             
             def __getitem__(self, idx):
                 item = self.original[idx]
-                item["y"] = self.padded_y[idx]
+                
+                # Normalize inputs and outputs if normalizer is provided
+                if self.normalizer is not None:
+                    item["x"] = self.normalizer.normalize_inputs(item["x"].unsqueeze(0)).squeeze(0)
+                    # Normalize the padded outputs (skip NaN values)
+                    y_normalized = self.padded_y[idx].clone()
+                    valid_mask = ~torch.isnan(y_normalized)
+                    if valid_mask.any():
+                        y_normalized[valid_mask] = self.normalizer.normalize_outputs(
+                            y_normalized[valid_mask].unsqueeze(0)
+                        ).squeeze(0)
+                    item["y"] = y_normalized
+                else:
+                    item["y"] = self.padded_y[idx]
+                
                 return item
         
-        padded_dataset = PaddedDataset(dataset, padded_y)
+        padded_dataset = PaddedDataset(dataset, padded_y, normalizer)
         all_datasets.append(padded_dataset)
     
     # Combine all datasets
@@ -327,7 +343,12 @@ def main():
     
     # Load all datasets
     datasets = load_all_datasets()
-    train_dataset, val_dataset = create_combined_dataset(datasets, args.val_split)
+    
+    # Create and fit normalizer
+    normalizer = get_normalizer(datasets)
+    
+    # Create normalized datasets
+    train_dataset, val_dataset = create_combined_dataset(datasets, args.val_split, normalizer)
     
     train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=args.batch_size, shuffle=False)
@@ -364,6 +385,15 @@ def main():
     # Optimizer for all parameters
     optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     
+    # Learning rate scheduler
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer,
+        mode='min',
+        factor=0.5,
+        patience=5,
+        min_lr=1e-6
+    )
+    
     # Training setup
     metrics = MetricsTracker()
     early_stopping = EarlyStopping(patience=args.patience, min_delta=1e-6)
@@ -398,10 +428,15 @@ def main():
             f"val_mass_balance={val_metrics['mass_balance']:.6f}"
         )
         
+        # Update learning rate based on validation loss
+        scheduler.step(val_metrics["loss"])
+        
         # Save best model based on mass balance error
         if val_metrics["mass_balance"] < best_val_mass_balance:
             best_val_mass_balance = val_metrics["mass_balance"]
             model.save_pretrained(output_dir / "best_model.pt")
+            # Save normalizer with the best model
+            normalizer.save(output_dir / "normalizer.pkl")
         
         # Save checkpoint
         save_checkpoint(
@@ -416,6 +451,7 @@ def main():
     
     # Save final model and generate analysis
     model.save_pretrained(output_dir / "final_model.pt")
+    normalizer.save(output_dir / "normalizer.pkl")
     metrics.save(output_dir / "metrics.json")
     
     # Generate plots and analysis

@@ -22,10 +22,6 @@ def project_chem(y: torch.Tensor, col_idx: Dict[str, int]) -> torch.Tensor:
     y = torch.relu(y)
     
     # H1: Sum ≤ 1 (mass balance)
-    # First clamp individual values to [0, 1] to prevent any single component > 100%
-    y = torch.clamp(y, min=0.0, max=1.0)
-    
-    # Then normalize if sum > 1
     total = y.sum(1, keepdim=True).clamp(min=1e-8)
     y = torch.where(total > 1, y / total, y)
     
