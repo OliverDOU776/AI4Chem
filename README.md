@@ -110,7 +110,7 @@ Visit `http://localhost:5000` for the main prediction interface or `http://local
 
 ### Core Components
 - **Masked Shared Encoder**: 10-layer MLP handling missing values through learned embeddings
-- **4 Expert Networks**: Specialized for different polymer types and conditions  
+- **4 Expert Networks**: Specialized for different polymer types and conditions
 - **MAS-Gate**: Missingness-Aware Soft gating mechanism for expert routing
 - **Chemical Constraints**: Physics-based projection ensuring realistic outputs
 
@@ -118,6 +118,83 @@ Visit `http://localhost:5000` for the main prediction interface or `http://local
 - **Expert Specialization**: Each expert focuses on specific polymer types
 - **Chemical Accuracy**: Built-in constraints ensure mass balance and reaction feasibility
 - **Robust Predictions**: Handles missing data through learned representations
+
+## 🧪 Experiments
+
+We conducted a series of exploratory analyses and benchmarking experiments to understand the behavior of the polymer pyrolysis dataset and to quantify the advantages of the PC-MG-MoE architecture over traditional baselines.
+
+### Dataset Profiling
+
+- **Dataset Scope**: The consolidated dataset covers **715 experiments**, but only **65 (9.1%)** records are fully observed, underscoring the severe missingness challenge that motivated a missingness-aware approach.【F:baselines/BASELINE_COMPARISON_SUMMARY.md†L17-L31】【F:notebooks/01_data_eda.ipynb†L1-L42】
+- **Operating Conditions**: Reaction temperatures cluster between 500–650 ℃, with sparse coverage at the lower and upper extremes of the 330–850 ℃ window (Figure 1).【F:data/data_analysis/all.md†L1-L38】
+- **Product Behavior**: Product yields exhibit the expected trade-offs between liquid and gas phases and highlight polymer-specific specialties such as aromatics from polystyrene feeds (Figure 2).【F:data/data_analysis/all.md†L39-L97】
+- **Missingness Structure**: Missing data primarily affects specialty product channels (e.g., BTX, Styrene), reinforcing the need for methods that can leverage informative missingness patterns rather than rely on aggressive imputation (Figure 3).【F:baselines/BASELINE_COMPARISON_SUMMARY.md†L17-L31】
+- **Latent Clusters**: A UMAP projection of the input features reveals distinct clusters driven by polymer composition and temperature settings, providing intuition for the expert specialization learned by the MoE encoder (Figure 4).【F:notebooks/01_data_eda.ipynb†L1-L42】
+
+<p align="center">
+  <img src="fig/temperature_dist.png" alt="Temperature distribution across experiments" width="600"><br>
+  <strong>Figure 1.</strong> Temperature distribution of recorded pyrolysis runs.
+</p>
+
+<p align="center">
+  <img src="fig/yield_dist.png" alt="Distribution of product yields" width="600"><br>
+  <strong>Figure 2.</strong> Distribution of primary and specialty product yields.
+</p>
+
+<p align="center">
+  <img src="fig/missingness.png" alt="Missing data heatmap" width="600"><br>
+  <strong>Figure 3.</strong> Missingness structure across input and output variables.
+</p>
+
+<p align="center">
+  <img src="fig/feature_embedding.png" alt="UMAP embedding of feature space" width="600"><br>
+  <strong>Figure 4.</strong> UMAP embedding illustrating clusters by polymer composition and operating conditions.
+</p>
+
+### Model Performance
+
+Our physics-calibrated MoE delivers substantial improvements over nine well-tuned baseline models across all standard regression metrics (Table 1). The gap is particularly pronounced for error-based metrics, where PC-MG-MoE reduces mean squared error by nearly three orders of magnitude compared to the best gradient boosting baseline.【F:baselines/BASELINE_COMPARISON_SUMMARY.md†L9-L44】
+
+| Model | Missing Strategy | MSE ↓ | R² ↑ | MAE ↓ |
+|-------|------------------|-------|------|-------|
+| Gradient Boosting | Mean Fill | 268.38 | 0.5634 | 11.02 |
+| Random Forest | Chemistry-Aware | 276.14 | 0.5607 | **10.87** |
+| Random Forest | Mean Fill | 276.24 | 0.5605 | 10.87 |
+| Random Forest | KNN Fill | 276.52 | 0.5608 | 10.87 |
+| Gradient Boosting | KNN Fill | 269.83 | 0.5595 | 11.06 |
+| MLP Neural Network | Mean Fill | 379.21 | 0.3712 | 13.80 |
+| MLP Neural Network | Iterative Fill | 379.45 | 0.3705 | 13.80 |
+| SVR | Chemistry-Aware | 413.97 | 0.2778 | 13.62 |
+| Ridge Regression | Mean Fill | 416.33 | 0.2905 | 14.74 |
+| **PC-MG-MoE (Ours)** | **Missingness-Aware** | **0.15** | **0.6800** | **0.32** |
+
+<p align="center">
+  <strong>Table 1.</strong> Benchmark comparison between PC-MG-MoE and traditional baselines.【F:baselines/BASELINE_COMPARISON_SUMMARY.md†L9-L44】
+</p>
+
+<p align="center">
+  <img src="baselines/results/performance_comparison.png" alt="Bar chart comparing baseline and MoE metrics" width="600"><br>
+  <strong>Figure 5.</strong> Visual comparison of baseline models versus PC-MG-MoE across MSE, MAE, and R².【F:baselines/results/readme_summary.md†L18-L37】
+</p>
+
+<p align="center">
+  <img src="baselines/results/missing_value_analysis.png" alt="Missing value analysis across features" width="600"><br>
+  <strong>Figure 6.</strong> Missing value distribution highlighting heavily incomplete specialty product targets.【F:baselines/results/readme_summary.md†L39-L53】
+</p>
+
+<p align="center">
+  <img src="baselines/results/architecture_comparison.png" alt="Architecture comparison diagram" width="600"><br>
+  <strong>Figure 7.</strong> Architectural overview contrasting imputation-heavy baselines with the missingness-aware PC-MG-MoE pipeline.【F:baselines/results/readme_summary.md†L55-L63】
+</p>
+
+### Learning Behavior
+
+Learning curve analysis confirms that the shared encoder continues to benefit from additional data, and highlights the data efficiency of the MoE design despite the scarcity of fully observed samples (Figure 8).【F:notebooks/01_data_eda.ipynb†L1-L42】
+
+<p align="center">
+  <img src="fig/learning_curves.png" alt="Learning curves for the shared encoder" width="600"><br>
+  <strong>Figure 8.</strong> Learning curves showing the data efficiency of the PC-MG-MoE encoder.
+</p>
 
 ## 📊 Dataset
 
