@@ -1,0 +1,11 @@
+{
+  "dataset_version": "pppyro_v0.2.1",
+  "split_version": "split_random_pppyro_v0.2.1_v1",
+  "split_type": "random",
+  "k_folds": 5,
+  "seed": 42,
+  "group_field": "row_index",
+  "num_samples": 282,
+  "num_sources": 73,
+  "created_at": "2026-01-18T14:05:42.168440Z"
+}

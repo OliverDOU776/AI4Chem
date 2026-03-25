@@ -1,0 +1,714 @@
+experiment_id,source_id,fold
+exp_000000,Park et al.-2020,0
+exp_000001,Park et al.-2020,3
+exp_000002,Park et al.-2020,1
+exp_000003,Park et al.-2020,2
+exp_000004,Park et al.-2020,1
+exp_000005,Park et al.-2020,1
+exp_000006,Park et al.-2020,4
+exp_000007,Elordi et al.-2011,0
+exp_000008,Elordi et al.-2011,4
+exp_000009,Elordi et al.-2011,4
+exp_000010,Elordi et al.-2011,4
+exp_000011,Elordi et al.-2011,0
+exp_000012,Aguado et al.-2002,4
+exp_000013,Aguado et al.-2002,4
+exp_000014,Aguado et al.-2002,3
+exp_000015,Aguado et al.-2002,0
+exp_000016,Aguado et al.-2002,4
+exp_000017,Aguado et al.-2002,0
+exp_000018,Aguado et al.-2002,2
+exp_000019,Aguado et al.-2002,2
+exp_000020,Aguado et al.-2002,4
+exp_000021,Aguado et al.-2002,3
+exp_000022,Aguado et al.-2002,0
+exp_000023,Aguado et al.-2002,1
+exp_000024,Arabiourrutia et al.-2012,1
+exp_000025,Arabiourrutia et al.-2012,4
+exp_000026,Arabiourrutia et al.-2012,0
+exp_000027,Arabiourrutia et al.-2012,2
+exp_000028,Arabiourrutia et al.-2012,1
+exp_000029,Arabiourrutia et al.-2012,0
+exp_000030,Arabiourrutia et al.-2012,1
+exp_000031,Arabiourrutia et al.-2012,1
+exp_000032,Arabiourrutia et al.-2012,2
+exp_000033,Arabiourrutia et al.-2017,1
+exp_000034,Arabiourrutia et al.-2017,1
+exp_000035,Arabiourrutia et al.-2017,4
+exp_000036,Arabiourrutia et al.-2017,0
+exp_000037,Arabiourrutia et al.-2017,1
+exp_000038,Artetxe et al.-2010,1
+exp_000039,Artetxe et al.-2010,3
+exp_000040,Artetxe et al.-2010,0
+exp_000041,Artetxe et al.-2015,2
+exp_000042,Artetxe et al.-2015,4
+exp_000043,Artetxe et al.-2015,0
+exp_000044,Artetxe et al.-2015,2
+exp_000045,Artetxe et al.-2015,3
+exp_000046,Artetxe et al.-2015,4
+exp_000047,Artetxe et al.-2015,2
+exp_000048,Berrueco et al.-2002,2
+exp_000049,Berrueco et al.-2002,2
+exp_000050,Berrueco et al.-2002,3
+exp_000051,Berrueco et al.-2002,4
+exp_000052,Berrueco et al.-2002,2
+exp_000053,Berrueco et al.-2002,2
+exp_000054,Berrueco et al.-2002,4
+exp_000055,Berrueco et al.-2002,3
+exp_000056,Berrueco et al.-2002,4
+exp_000057,Berrueco et al.-2002,2
+exp_000058,Berrueco et al.-2002,3
+exp_000059,Berrueco et al.-2002,2
+exp_000060,Berrueco et al.-2002,2
+exp_000061,Berrueco et al.-2002,0
+exp_000062,Berrueco et al.-2002,2
+exp_000063,Berrueco et al.-2002,1
+exp_000064,Berrueco et al.-2002,1
+exp_000065,Berrueco et al.-2002,2
+exp_000066,Berrueco et al.-2002,4
+exp_000067,Fraczak et al.-2021,1
+exp_000068,Fraczak et al.-2021,0
+exp_000069,Fraczak et al.-2021,1
+exp_000070,Fraczak et al.-2021,4
+exp_000071,Fraczak et al.-2021,0
+exp_000072,Fraczak et al.-2021,0
+exp_000073,Fraczak et al.-2021,0
+exp_000074,Fraczak et al.-2021,0
+exp_000075,Fraczak et al.-2021,0
+exp_000076,Fraczak et al.-2021,3
+exp_000077,Jin et al.-2018,3
+exp_000078,Jin et al.-2018,2
+exp_000079,Jin et al.-2018,0
+exp_000080,Jin et al.-2018,0
+exp_000081,Jung et al.-2010,1
+exp_000082,Jung et al.-2010,3
+exp_000083,Jung et al.-2010,0
+exp_000084,Jung et al.-2010,3
+exp_000085,Jung et al.-2010,4
+exp_000086,Jung et al.-2010,1
+exp_000087,Jung et al.-2010,4
+exp_000088,Jung et al.-2010,1
+exp_000089,Jung et al.-2010,4
+exp_000090,Jung et al.-2010,0
+exp_000091,Jung et al.-2010,4
+exp_000092,Jung et al.-2010,0
+exp_000093,Jung et al.-2013,1
+exp_000094,Jung et al.-2013,2
+exp_000095,Jung et al.-2013,0
+exp_000096,Jung et al.-2013,1
+exp_000097,Jung et al.-2013,4
+exp_000098,Jung et al.-2013,3
+exp_000099,Jung et al.-2013,2
+exp_000100,Jung et al.-2013,3
+exp_000101,Jung et al.-2013,3
+exp_000102,Jung et al.-2013,4
+exp_000103,Jung et al.-2013,2
+exp_000104,Jung et al.-2013,0
+exp_000105,Jung et al.-2013,2
+exp_000106,Jung et al.-2013,1
+exp_000107,Kaminsky and Eger-2001,1
+exp_000108,Kaminsky and Eger-2001,1
+exp_000109,Kaminsky and Eger-2001,2
+exp_000110,Kaminsky and Eger-2001,2
+exp_000111,Kaminsky and Eger-2001,3
+exp_000112,Kaminsky and Eger-2001,0
+exp_000113,Kaminsky and Franck-1991,4
+exp_000114,Kaminsky and Franck-1991,3
+exp_000115,Kaminsky and Franck-1991,4
+exp_000116,Kaminsky and Franck-1991,4
+exp_000117,Kaminsky et al.-1995,1
+exp_000118,Kaminsky et al.-1995,2
+exp_000119,Kaminsky et al.-1995,0
+exp_000120,Kaminsky et al.-1995,0
+exp_000121,Kaminsky et al.-1995,3
+exp_000122,Kaminsky et al.-1995,2
+exp_000123,Kaminsky et al.-1996,0
+exp_000124,Kaminsky et al.-1996,0
+exp_000125,Kang et al.-2008,0
+exp_000126,Kang et al.-2008,0
+exp_000127,Kang et al.-2008,3
+exp_000128,Kang et al.-2008,4
+exp_000129,Kang et al.-2008,1
+exp_000130,Kang et al.-2008,3
+exp_000131,Kang et al.-2008,2
+exp_000132,Kang et al.-2008,0
+exp_000133,Kang et al.-2008,2
+exp_000134,Kang et al.-2008,2
+exp_000135,Kang et al.-2008,3
+exp_000136,Kim et al.-1997,3
+exp_000137,Kim et al.-1997,4
+exp_000138,Kim et al.-1997,2
+exp_000139,Liu et al.-2000,3
+exp_000140,Liu et al.-2000,2
+exp_000141,Liu et al.-2000,3
+exp_000142,Liu et al.-2000,1
+exp_000143,Liu et al.-2000,1
+exp_000144,Liu et al.-2000,3
+exp_000145,Lopez et al.-2010,4
+exp_000146,Lopez et al.-2010,4
+exp_000147,Lopez et al.-2010,2
+exp_000148,Lopez et al.-2010,3
+exp_000149,Mastellone et al.-2002,1
+exp_000150,Mastellone et al.-2002,3
+exp_000151,Mastellone et al.-2002,2
+exp_000152,Mastellone et al.-2002,3
+exp_000153,Mastellone et al.-2002,2
+exp_000154,Mastellone et al.-2002,0
+exp_000155,Mastellone et al.-2002,0
+exp_000156,Mastellone et al.-2002,4
+exp_000157,Mastellone et al.-2002,4
+exp_000158,Mastral et al.-2002,2
+exp_000159,Mastral et al.-2002,0
+exp_000160,Mastral et al.-2002,4
+exp_000161,Mastral et al.-2002,1
+exp_000162,Mastral et al.-2002,3
+exp_000163,Mastral et al.-2002,3
+exp_000164,Mastral et al.-2002,2
+exp_000165,Mastral et al.-2002,1
+exp_000166,Mastral et al.-2002,1
+exp_000167,Mastral et al.-2002,2
+exp_000168,Mastral et al.-2002,4
+exp_000169,Mastral et al.-2002,3
+exp_000170,Mastral et al.-2002,4
+exp_000171,Mastral et al.-2002,3
+exp_000172,Mastral et al.-2002,1
+exp_000173,Mastral et al.-2002,4
+exp_000174,Mastral et al.-2002,0
+exp_000175,Mastral et al.-2002,4
+exp_000176,Mastral et al.-2002,1
+exp_000177,Mastral et al.-2003,4
+exp_000178,Mastral et al.-2003,1
+exp_000179,Mastral et al.-2003,2
+exp_000180,Mastral et al.-2003,3
+exp_000181,Mastral et al.-2006,2
+exp_000182,Mastral et al.-2006,1
+exp_000183,Mastral et al.-2006,1
+exp_000184,Mastral et al.-2006,4
+exp_000185,Mastral et al.-2006,3
+exp_000186,Mastral et al.-2006,2
+exp_000187,Mastral et al.-2006,1
+exp_000188,Mastral et al.-2006,0
+exp_000189,Mastral et al.-2006,3
+exp_000190,Mastral et al.-2006,0
+exp_000191,Mastral et al.-2006,4
+exp_000192,Mastral et al.-2006,2
+exp_000193,Mastral et al.-2006,0
+exp_000194,Mastral et al.-2006,2
+exp_000195,Mastral et al.-2006,0
+exp_000196,Mastral et al.-2006,4
+exp_000197,Mastral et al.-2006,1
+exp_000198,Mastral et al.-2006,3
+exp_000199,Mastral et al.-2006,2
+exp_000200,Mastral et al.-2006,2
+exp_000201,Mastral et al.-2006,1
+exp_000202,Mastral et al.-2006,3
+exp_000203,Mastral et al.-2006,1
+exp_000204,Mastral et al.-2006,2
+exp_000205,Mastral et al.-2006,0
+exp_000206,Mastral et al.-2006,3
+exp_000207,Mastral et al.-2006,4
+exp_000208,Mastral et al.-2006,3
+exp_000209,Mastral et al.-2007a,0
+exp_000210,Mastral et al.-2007a,2
+exp_000211,Mastral et al.-2007a,1
+exp_000212,Mastral et al.-2007a,3
+exp_000213,Mastral et al.-2007a,4
+exp_000214,Mastral et al.-2007a,0
+exp_000215,Milne et al.-1999,4
+exp_000216,Milne et al.-1999,3
+exp_000217,Milne et al.-1999,1
+exp_000218,Milne et al.-1999,2
+exp_000219,Miskolczi et al.-2004,4
+exp_000220,Miskolczi et al.-2004,4
+exp_000221,Miskolczi et al.-2004,2
+exp_000222,Miskolczi et al.-2004,0
+exp_000223,Miskolczi et al.-2004,3
+exp_000224,Miskolczi et al.-2004,2
+exp_000225,Miskolczi et al.-2004,2
+exp_000226,Miskolczi et al.-2004,4
+exp_000227,Miskolczi et al.-2004,2
+exp_000228,Miskolczi et al.-2004,3
+exp_000229,Miskolczi et al.-2004,0
+exp_000230,Miskolczi et al.-2004,1
+exp_000231,Miskolczi et al.-2004,3
+exp_000232,Miskolczi et al.-2004,2
+exp_000233,Miskolczi et al.-2004,1
+exp_000234,Miskolczi et al.-2004,0
+exp_000235,Miskolczi et al.-2004,1
+exp_000236,Miskolczi et al.-2004,2
+exp_000237,Miskolczi et al.-2006,1
+exp_000238,Miskolczi et al.-2006,3
+exp_000239,Miskolczi et al.-2006,1
+exp_000240,Miskolczi et al.-2006,3
+exp_000241,Miskolczi et al.-2008,1
+exp_000242,Miskolczi et al.-2008,1
+exp_000243,Miskolczi et al.-2008,1
+exp_000244,Miskolczi et al.-2008,0
+exp_000245,Miskolczi et al.-2008,1
+exp_000246,Miskolczi et al.-2008,2
+exp_000247,Miskolczi et al.-2008,0
+exp_000248,Miskolczi et al.-2008,4
+exp_000249,Miskolczi et al.-2008,3
+exp_000250,Miskolczi et al.-2008,1
+exp_000251,Miskolczi et al.-2009,4
+exp_000252,Miskolczi et al.-2009,4
+exp_000253,Miskolczi et al.-2009,2
+exp_000254,Miskolczi et al.-2009,4
+exp_000255,Miskolczi et al.-2009,0
+exp_000256,Park et al.-2019,3
+exp_000257,Park et al.-2019,1
+exp_000258,Park et al.-2019,3
+exp_000259,Park et al.-2019,2
+exp_000260,Park et al.-2019,0
+exp_000261,Park et al.-2019,1
+exp_000262,Park et al.-2019,0
+exp_000263,Park et al.-2019,4
+exp_000264,Park et al.-2019,0
+exp_000265,Park et al.-2019,3
+exp_000266,Park et al.-2019,3
+exp_000267,Park et al.-2019,0
+exp_000268,Park et al.-2019,0
+exp_000269,Park et al.-2019,0
+exp_000270,Park et al.-2019,3
+exp_000271,Park et al.-2019,3
+exp_000272,Predel and Kaminsky-2000,4
+exp_000273,Predel and Kaminsky-2000,3
+exp_000274,Predel and Kaminsky-2000,0
+exp_000275,Predel and Kaminsky-2000,1
+exp_000276,Predel and Kaminsky-2000,2
+exp_000277,Predel and Kaminsky-2000,3
+exp_000278,Predel and Kaminsky-2000,0
+exp_000279,Predel and Kaminsky-2000,2
+exp_000280,Predel and Kaminsky-2000,0
+exp_000281,Simon et al.-1996,0
+exp_000282,Simon et al.-1996,1
+exp_000283,Simon et al.-1996,4
+exp_000284,Simon et al.-1996,4
+exp_000285,Simon et al.-1996,1
+exp_000286,Simon et al.-1996,2
+exp_000287,Simon et al.-1996,0
+exp_000288,Walendziewski-2005,3
+exp_000289,Walendziewski-2005,4
+exp_000290,Walendziewski-2005,2
+exp_000291,Walendziewski-2005,1
+exp_000292,Walendziewski-2005,2
+exp_000293,Walendziewski-2005,3
+exp_000294,Williams and Williams-1999a,4
+exp_000295,Williams and Williams-1999a,4
+exp_000296,Williams and Williams-1999a,0
+exp_000297,Williams and Williams-1999a,4
+exp_000298,Williams and Williams-1999a,2
+exp_000299,Williams and Williams-1999b,1
+exp_000300,Williams and Williams-1999b,3
+exp_000301,Williams and Williams-1999b,1
+exp_000302,Williams and Williams-1999b,1
+exp_000303,Williams and Williams-1999b,3
+exp_000304,Williams and Williams-1997,1
+exp_000305,Williams and Williams-1997,0
+exp_000306,Williams and Williams-1997,4
+exp_000307,Williams and Williams-1997,1
+exp_000308,Williams and Williams-1997,1
+exp_000309,Yoshioka et al.-2004,0
+exp_000310,Yoshioka et al.-2004,1
+exp_000311,Yoshioka et al.-2004,0
+exp_000312,Yoshioka et al.-2004,3
+exp_000313,Yoshioka et al.-2004,4
+exp_000314,Yoshioka et al.-2004,3
+exp_000315,Zhao et al.-2020,4
+exp_000316,Zhao et al.-2020,3
+exp_000317,Zhao et al.-2020,1
+exp_000318,Zhao et al.-2020,1
+exp_000319,Zhao et al.-2020,2
+exp_000320,Zhao et al.-2020,1
+exp_000321,Artetxe et al.-2013,4
+exp_000322,Artetxe et al.-2012,2
+exp_000323,Artetxe et al.-2012b,0
+exp_000324,Ide et al.-1984,2
+exp_000325,Auxilio et al.-2017,4
+exp_000326,Auxilio et al.-2017,4
+exp_000327,Auxilio et al.-2017,4
+exp_000328,Aguado et al.-2002,4
+exp_000329,Angyal et al.-2009,1
+exp_000330,Borsella et al.-2018,1
+exp_000331,Borsella et al.-2018,3
+exp_000332,Borsella et al.-2018,2
+exp_000333,Borsella et al.-2018,0
+exp_000334,Borsella et al.-2018,1
+exp_000335,Borsodi et al.-2011,1
+exp_000336,Borsodi et al.-2011,3
+exp_000337,Borsodi et al.-2011,4
+exp_000338,Del Remedio Hernandez et al-2007,4
+exp_000339,Del Remedio Hernandez et al-2007,4
+exp_000340,Del Remedio Hernandez et al-2007,3
+exp_000341,Del Remedio Hernandez et al-2007,0
+exp_000342,Donaj et al.-2012,3
+exp_000343,Donaj et al.-2012,4
+exp_000344,Fekhar et al.-2019,0
+exp_000345,Hernandez et al.-2007b,3
+exp_000346,Hernandez et al.-2007b,2
+exp_000347,Hernandez et al.-2007b,4
+exp_000348,Hernandez et al.-2007b,2
+exp_000349,Ibanez et al.-2014,4
+exp_000350,Koc and Bilgesü-2007,3
+exp_000351,Koc and Bilgesü-2007,0
+exp_000352,Koc and Bilgesü-2007,2
+exp_000353,Koc and Bilgesü-2007,3
+exp_000354,Koc and Bilgesü-2007,1
+exp_000355,Koc and Bilgesü-2007,4
+exp_000356,Koc and Bilgesü-2007,4
+exp_000357,Koc and Bilgesü-2007,2
+exp_000358,Koc and Bilgesü-2007,2
+exp_000359,Koc and Bilgesü-2007,3
+exp_000360,Koc and Bilgesü-2007,4
+exp_000361,Koc and Bilgesü-2007,2
+exp_000362,Koc and Bilgesü-2007,1
+exp_000363,Koc and Bilgesü-2007,0
+exp_000364,Koc and Bilgesü-2007,4
+exp_000365,Kodera et al.-2006,0
+exp_000366,Kodera et al.-2006,4
+exp_000367,Kodera et al.-2006,4
+exp_000368,Lei et al.-2018,0
+exp_000369,Lei et al.-2018,3
+exp_000370,Lei et al.-2018,4
+exp_000371,Lei et al.-2018,2
+exp_000372,Marcilla et al.-2007,3
+exp_000373,Marcilla et al.-2007,2
+exp_000374,Marcilla et al.-2007,1
+exp_000375,Marcilla et al.-2007,2
+exp_000376,Mastral et al.-2006,4
+exp_000377,Mertinkat et al.-1999,3
+exp_000378,Mertinkat et al.-1999,3
+exp_000379,Mertinkat et al.-1999,4
+exp_000380,Miskolczi et al.-2009,3
+exp_000381,Miskolczi et al.-2009,0
+exp_000382,Miskolczi et al.-2016,2
+exp_000383,Murata et al.-2010,3
+exp_000384,Murata et al.-2010,1
+exp_000385,Murata et al.-2010,1
+exp_000386,Serrano et al.-2001,3
+exp_000387,Serrano et al.-2001,2
+exp_000388,Serrano et al.-2001,4
+exp_000389,Serrano et al.-2001,4
+exp_000390,Serrano et al.-2001,0
+exp_000391,Serrano et al.-2001,0
+exp_000392,Serrano et al.-2001,2
+exp_000393,Serrano et al.-2001,1
+exp_000394,Takuma et al.-2000,2
+exp_000395,Uemichi et al.-1984,4
+exp_000396,Zaiter-2014,3
+exp_000397,Westerhout et al.-1998,0
+exp_000398,Westerhout et al.-1998,2
+exp_000399,Westerhout et al.-1998,1
+exp_000400,Westerhout et al.-1998,1
+exp_000401,Kaminsky-1985,2
+exp_000402,Kaminsky-1985,0
+exp_000403,Kaminsky-1991,1
+exp_000404,Kaminsky-1991,1
+exp_000405,Kaminsky-1991,4
+exp_000406,Kaminsky-1991,4
+exp_000407,Kaminsky-1991,4
+exp_000408,Kaminsky-1991,2
+exp_000409,Kaminsky-1991,1
+exp_000410,Kaminsky-1991,2
+exp_000411,Kaminsky-1991,0
+exp_000412,Kaminsky-1995,0
+exp_000413,Kaminsky-1995,3
+exp_000414,Kaminsky-1995,3
+exp_000415,Miller et al.-2005,0
+exp_000416,Miller et al.-2005,4
+exp_000417,Miller et al.-2005,1
+exp_000418,Hardman and Wilson-1998,1
+exp_000419,Scott et al.-1990,4
+exp_000420,Scott et al.-1990,0
+exp_000421,Scott et al.-1990,3
+exp_000422,Scott et al.-1990,4
+exp_000423,Scott et al.-1990,2
+exp_000424,Scott et al.-1990,3
+exp_000425,Scott et al.-1990,2
+exp_000426,Scott et al.-1990,0
+exp_000427,Bockhorn et al.-1998,0
+exp_000428,Sodero et al.-1996,2
+exp_000429,Sodero et al.-1996,4
+exp_000430,Westerhout et al.-1998b,1
+exp_000431,Westerhout et al.-1998b,1
+exp_000432,Westerhout et al.-1998b,1
+exp_000433,Westerhout et al.-1998b,3
+exp_000434,Westerhout et al.-1998b,1
+exp_000435,Westerhout et al.-1998b,2
+exp_000436,Westerhout et al.-1998b,3
+exp_000437,Westerhout et al.-1998b,0
+exp_000438,Westerhout et al.-1998b,2
+exp_000439,Westerhout et al.-1998b,3
+exp_000440,Westerhout et al.-1998b,1
+exp_000441,Westerhout et al.-1998b,4
+exp_000442,Westerhout et al.-1998b,4
+exp_000443,Westerhout et al.-1998b,0
+exp_000444,Hernandez et al.-2006,4
+exp_000445,Hernandez et al.-2006,0
+exp_000446,Hernandez et al.-2006,4
+exp_000447,Hernandez et al.-2006,4
+exp_000448,Hernandez et al.-2006,0
+exp_000449,Murata et al.-2009b,2
+exp_000450,Murata et al.-2002,1
+exp_000451,Murata et al.-2002,1
+exp_000452,Murata et al.-2002,0
+exp_000453,Murata et al.-2002,0
+exp_000454,Murata et al.-2002,0
+exp_000455,Murata et al.-2002,4
+exp_000456,Murata et al.-2002,4
+exp_000457,Murata et al.-2002,4
+exp_000458,Murata et al.-2002,2
+exp_000459,Murata et al.-2002,0
+exp_000460,Murata et al.-2002,3
+exp_000461,Murata et al.-2002,0
+exp_000462,Murata et al.-2002,0
+exp_000463,4,3
+exp_000464,4,3
+exp_000465,4,4
+exp_000466,4,3
+exp_000467,4,1
+exp_000468,4,4
+exp_000469,5,1
+exp_000470,5,1
+exp_000471,5,2
+exp_000472,5,0
+exp_000473,5,4
+exp_000474,5,4
+exp_000475,5,4
+exp_000476,29,3
+exp_000477,29,2
+exp_000478,29,3
+exp_000479,29,1
+exp_000480,29,1
+exp_000481,29,3
+exp_000482,29,3
+exp_000483,29,0
+exp_000484,29,0
+exp_000485,29,0
+exp_000486,29,0
+exp_000487,29,3
+exp_000488,29,1
+exp_000489,29,1
+exp_000490,29,2
+exp_000491,29,1
+exp_000492,29,0
+exp_000493,29,3
+exp_000494,29,4
+exp_000495,34,0
+exp_000496,34,0
+exp_000497,34,3
+exp_000498,34,2
+exp_000499,34,4
+exp_000500,34,2
+exp_000501,34,2
+exp_000502,34,1
+exp_000503,34,2
+exp_000504,34,0
+exp_000505,34,0
+exp_000506,34,1
+exp_000507,34,1
+exp_000508,34,0
+exp_000509,34,3
+exp_000510,35,3
+exp_000511,35,2
+exp_000512,35,1
+exp_000513,35,4
+exp_000514,35,0
+exp_000515,35,1
+exp_000516,35,0
+exp_000517,35,2
+exp_000518,35,3
+exp_000519,35,3
+exp_000520,35,0
+exp_000521,35,0
+exp_000522,35,2
+exp_000523,35,3
+exp_000524,35,3
+exp_000525,35,2
+exp_000526,36,2
+exp_000527,36,3
+exp_000528,36,2
+exp_000529,36,1
+exp_000530,36,3
+exp_000531,36,4
+exp_000532,37,1
+exp_000533,37,0
+exp_000534,37,0
+exp_000535,37,3
+exp_000536,37,0
+exp_000537,37,3
+exp_000538,37,1
+exp_000539,37,3
+exp_000540,37,4
+exp_000541,37,1
+exp_000542,37,1
+exp_000543,37,3
+exp_000544,37,1
+exp_000545,37,3
+exp_000546,37,3
+exp_000547,37,4
+exp_000548,15,0
+exp_000549,15,0
+exp_000550,15,0
+exp_000551,15,0
+exp_000552,15,2
+exp_000553,15,3
+exp_000554,15,0
+exp_000555,15,4
+exp_000556,38,2
+exp_000557,38,2
+exp_000558,38,0
+exp_000559,38,1
+exp_000560,39,1
+exp_000561,39,1
+exp_000562,39,2
+exp_000563,39,1
+exp_000564,39,1
+exp_000565,39,2
+exp_000566,39,4
+exp_000567,39,2
+exp_000568,39,3
+exp_000569,39,2
+exp_000570,32,4
+exp_000571,32,2
+exp_000572,32,4
+exp_000573,A,0
+exp_000574,A,2
+exp_000575,A,1
+exp_000576,A,1
+exp_000577,A,1
+exp_000578,A,2
+exp_000579,A,2
+exp_000580,A,0
+exp_000581,A,3
+exp_000582,A,3
+exp_000583,A,0
+exp_000584,A,1
+exp_000585,A,1
+exp_000586,A22,2
+exp_000587,A22,2
+exp_000588,A22,4
+exp_000589,A22,3
+exp_000590,A22,4
+exp_000591,A22,2
+exp_000592,A22,1
+exp_000593,A8,1
+exp_000594,A8,2
+exp_000595,A8,1
+exp_000596,A8,1
+exp_000597,A8,2
+exp_000598,A8,2
+exp_000599,A8,1
+exp_000600,A8,4
+exp_000601,A8,3
+exp_000602,A8,3
+exp_000603,A8,2
+exp_000604,A8,1
+exp_000605,A8,3
+exp_000606,A8,4
+exp_000607,A8,4
+exp_000608,A8,3
+exp_000609,A15,1
+exp_000610,A15,2
+exp_000611,A15,4
+exp_000612,A15,2
+exp_000613,A15,2
+exp_000614,A15,1
+exp_000615,A15,2
+exp_000616,A15,1
+exp_000617,A15,1
+exp_000618,A21,1
+exp_000619,A21,0
+exp_000620,A21,2
+exp_000621,A21,3
+exp_000622,A21,4
+exp_000623,A21,4
+exp_000624,A21,2
+exp_000625,A21,4
+exp_000626,A21,3
+exp_000627,A21,3
+exp_000628,A9,0
+exp_000629,A9,4
+exp_000630,A9,4
+exp_000631,A9,0
+exp_000632,A9,0
+exp_000633,A9,2
+exp_000634,A9,0
+exp_000635,A23,3
+exp_000636,A23,2
+exp_000637,A23,3
+exp_000638,A23,0
+exp_000639,A23,3
+exp_000640,A23,4
+exp_000641,A23,4
+exp_000642,A23,2
+exp_000643,[84],0
+exp_000644,[64],2
+exp_000645,[85],0
+exp_000646,[57],1
+exp_000647,[59],4
+exp_000648,[86],2
+exp_000649,[87],2
+exp_000650,[87],1
+exp_000651,[87],1
+exp_000652,[87],3
+exp_000653,[38],4
+exp_000654,[88],3
+exp_000655,[54],3
+exp_000656,[89],3
+exp_000657,[90],3
+exp_000658,[92],4
+exp_000659,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000660,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000661,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000662,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000663,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000664,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000665,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000666,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000667,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000668,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000669,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000670,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000671,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000672,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000673,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000674,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000675,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000676,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000677,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000678,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000679,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000680,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000681,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000682,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000683,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000684,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000685,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000686,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000687,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000688,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000689,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000690,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000691,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000692,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000693,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000694,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000695,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000696,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000697,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000698,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000699,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000700,Active learning-based exploration of the catalytic pyrolysis of plastic waste,0
+exp_000701,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000702,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000703,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000704,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000705,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000706,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000707,Active learning-based exploration of the catalytic pyrolysis of plastic waste,4
+exp_000708,Active learning-based exploration of the catalytic pyrolysis of plastic waste,3
+exp_000709,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000710,Active learning-based exploration of the catalytic pyrolysis of plastic waste,2
+exp_000711,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1
+exp_000712,Active learning-based exploration of the catalytic pyrolysis of plastic waste,1

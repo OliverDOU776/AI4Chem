@@ -1,0 +1,24 @@
+{
+  "figure": "02_residual_analysis.png",
+  "generated": "2025-12-02T12:12:20.643368",
+  "outputs": {
+    "Liquid": {
+      "mean_residual": -0.009790661744773388,
+      "std_residual": 18.37295913696289,
+      "min_residual": -84.84420013427734,
+      "max_residual": 69.33439636230469
+    },
+    "Gas": {
+      "mean_residual": -0.541724443435669,
+      "std_residual": 15.123651504516602,
+      "min_residual": -63.83209991455078,
+      "max_residual": 78.99522399902344
+    },
+    "Solid": {
+      "mean_residual": 0.5216675996780396,
+      "std_residual": 12.094012260437012,
+      "min_residual": -27.924135208129883,
+      "max_residual": 79.463134765625
+    }
+  }
+}

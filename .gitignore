@@ -1,0 +1,71 @@
+# Local environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# IDE state
+.cursor/
+.claude/
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Internal notes and paper-writing artifacts
+AGENTS.md
+tasks.md
+SUMMARY_OF_IMPROVEMENTS.md
+progress.md
+architecture.md
+paper.md
+manuscript_converted.md
+EXPERIMENTAL_RESULTS.md
+*.docx
+*.zip
+
+# Local manuscript/report directories
+archive/
+docs/
+final_paper_folder/
+memory-bank/
+output/
+
+# Generated artifacts
+fig/
+figures/
+results/
+baselines/results/
+models/
+catboost_info/
+
+# Local data derivatives
+data/processed/
+data/dictionaries/
+data/*.xlsx
+
+# Keep the public raw dataset files
+!data/raw/
+!data/raw/*.xlsx
+!data/raw/*.csv
+data/raw/raw_*
+
+# Keep selected README figures tracked
+!fig/
+!fig/image.png
+!fig/image-1.png
+!figures/
+!figures/experiments/
+!figures/experiments/01_prediction_scatter.png
+!figures/experiments/04_subdataset_performance.png
+!figures/experiments/05_learning_curves.png
+!figures/experiments/07_performance_comparison.png

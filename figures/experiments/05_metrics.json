@@ -1,0 +1,11 @@
+{
+  "figure": "05_learning_curves.png",
+  "generated": "2025-12-02T12:45:21.416834",
+  "training_config": {
+    "cv_folds": 5,
+    "seeds_per_fold": 2,
+    "models_per_subdataset": 10,
+    "total_models": 40
+  },
+  "has_real_history": true
+}

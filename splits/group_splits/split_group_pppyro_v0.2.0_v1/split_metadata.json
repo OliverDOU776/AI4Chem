@@ -1,0 +1,11 @@
+{
+  "dataset_version": "pppyro_v0.2.0",
+  "split_version": "split_group_pppyro_v0.2.0_v1",
+  "split_type": "group",
+  "k_folds": 5,
+  "seed": 42,
+  "group_field": "source_id",
+  "num_samples": 713,
+  "num_sources": 108,
+  "created_at": "2026-01-17T19:23:02.107580Z"
+}

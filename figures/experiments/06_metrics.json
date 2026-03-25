@@ -1,0 +1,23 @@
+{
+  "figure": "06_correlation_heatmap.png",
+  "generated": "2025-12-02T12:12:23.693560",
+  "total_samples": 1455,
+  "features": [
+    "PE",
+    "PP",
+    "PS",
+    "PVC",
+    "OTHER",
+    "Temp",
+    "Cat",
+    "Liquid",
+    "Gas",
+    "Solid",
+    "Gasoline range hydrocarbons (C5-C12)",
+    "Diesel range hydrocarbons (C13-C20)",
+    "Wax (>C21)",
+    "Aromatics",
+    "BTX",
+    "Styrene"
+  ]
+}
